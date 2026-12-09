@@ -1,6 +1,5 @@
 ﻿using CampusGear.Api.Dtos;
-using CampusGear.Api.Models;
-using Microsoft.EntityFrameworkCore;
+using CampusGear.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CampusGear.Api.Controller
@@ -9,11 +8,11 @@ namespace CampusGear.Api.Controller
     [ApiController]
     public class EquipmentController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly IEquipmentService _equipment;
 
-        public EquipmentController(AppDbContext context)
+        public EquipmentController(IEquipmentService equipment)
         {
-            _context = context;
+            _equipment = equipment;
         }
 
         // GET api/equipment
@@ -21,52 +20,14 @@ namespace CampusGear.Api.Controller
         [HttpGet]
         public async Task<ActionResult<List<EquipmentDto>>> GetEquipment(string? search, int? categoryId, bool? available)
         {
-            var query = _context.Equipments.AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(search))
-                query = query.Where(e => e.EquipmentName.Contains(search));
-
-            if (categoryId != null)
-                query = query.Where(e => e.CategoryId == categoryId);
-
-            if (available != null)
-                query = query.Where(e => e.IsAvailable == available);
-
-            return await query
-                .OrderBy(e => e.EquipmentName)
-                .Select(e => new EquipmentDto
-                {
-                    EquipmentId = e.EquipmentId,
-                    EquipmentName = e.EquipmentName,
-                    CategoryId = e.CategoryId,
-                    CategoryName = e.Category!.CategoryName,
-                    Description = e.Description,
-                    Location = e.Location,
-                    Condition = e.Condition,
-                    IsAvailable = e.IsAvailable
-                })
-                .ToListAsync();
+            return await _equipment.GetEquipmentAsync(search, categoryId, available);
         }
 
         // GET api/equipment/5
         [HttpGet("{id}")]
         public async Task<ActionResult<EquipmentDto>> GetEquipmentById(int id)
         {
-            var equipment = await _context.Equipments
-                .Where(e => e.EquipmentId == id)
-                .Select(e => new EquipmentDto
-                {
-                    EquipmentId = e.EquipmentId,
-                    EquipmentName = e.EquipmentName,
-                    CategoryId = e.CategoryId,
-                    CategoryName = e.Category!.CategoryName,
-                    Description = e.Description,
-                    Location = e.Location,
-                    Condition = e.Condition,
-                    IsAvailable = e.IsAvailable
-                })
-                .FirstOrDefaultAsync();
-
+            var equipment = await _equipment.GetEquipmentByIdAsync(id);
             if (equipment == null)
                 return NotFound();
 
