@@ -13,6 +13,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Service layer: controllers ask for the interface, ASP.NET hands them these classes.
 builder.Services.AddScoped<IBookingService, BookingService>();
 builder.Services.AddScoped<IEquipmentService, EquipmentService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
 
