@@ -45,14 +45,7 @@ namespace CampusGear.Api.Services
                     "Return or cancel a booking before making a new one.");
 
             // The rule: say no if the item is already booked for any part of that time.
-            // Two bookings overlap when each one starts before the other ends.
-            bool alreadyBooked = await _db.Bookings.AnyAsync(b =>
-                b.EquipmentId == request.EquipmentId &&
-                (b.Status == "Pending" || b.Status == "Approved") &&
-                b.StartDate < endDate &&
-                b.EndDate > startDate);
-
-            if (alreadyBooked)
+            if (await IsAlreadyBookedAsync(request.EquipmentId, startDate, endDate, ignoreBookingId: null))
                 return ServiceResult<BookingDto>.Conflict("This item is already booked for that time.");
 
             var booking = new Booking
@@ -104,6 +97,79 @@ namespace CampusGear.Api.Services
             await _db.SaveChangesAsync();
 
             return ServiceResult<BookingDto>.Ok(ToDto(booking, booking.Equipment?.EquipmentName));
+        }
+
+        // Student cancels a booking. Pending or Approved bookings can be cancelled; finished ones can't.
+        public async Task<ServiceResult<BookingDto>> CancelBookingAsync(int id)
+        {
+            var booking = await _db.Bookings.Include(b => b.Equipment).FirstOrDefaultAsync(b => b.BookingId == id);
+            if (booking == null)
+                return ServiceResult<BookingDto>.NotFound("Booking not found.");
+
+            if (booking.Status != "Pending" && booking.Status != "Approved")
+                return ServiceResult<BookingDto>.BadRequest($"A {booking.Status.ToLower()} booking can't be cancelled.");
+
+            booking.Status = "Cancelled";
+            await _db.SaveChangesAsync();
+
+            return ServiceResult<BookingDto>.Ok(ToDto(booking, booking.Equipment?.EquipmentName));
+        }
+
+        // Student changes the dates of a booking. Only allowed while it is still Pending.
+        public async Task<ServiceResult<BookingDto>> UpdateBookingAsync(int id, UpdateBookingRequest request)
+        {
+            var booking = await _db.Bookings.Include(b => b.Equipment).FirstOrDefaultAsync(b => b.BookingId == id);
+            if (booking == null)
+                return ServiceResult<BookingDto>.NotFound("Booking not found.");
+
+            if (booking.Status != "Pending")
+                return ServiceResult<BookingDto>.BadRequest("Only pending bookings can be edited.");
+
+            DateTime startDate = request.StartDate.Date;
+            DateTime endDate = startDate.AddDays(request.Duration * 7);
+
+            if (startDate < DateTime.Today)
+                return ServiceResult<BookingDto>.BadRequest("Start date cannot be in the past.");
+
+            // Same double-booking rule as create, but the booking can't clash with itself.
+            if (await IsAlreadyBookedAsync(booking.EquipmentId, startDate, endDate, ignoreBookingId: booking.BookingId))
+                return ServiceResult<BookingDto>.Conflict("This item is already booked for that time.");
+
+            booking.StartDate = startDate;
+            booking.EndDate = endDate;
+            booking.Duration = request.Duration;
+            await _db.SaveChangesAsync();
+
+            return ServiceResult<BookingDto>.Ok(ToDto(booking, booking.Equipment?.EquipmentName));
+        }
+
+        // Staff marks an approved booking as returned when the item comes back.
+        // (Late fees will be worked out here once Ravneet's LateFee table exists.)
+        public async Task<ServiceResult<BookingDto>> MarkReturnedAsync(int id)
+        {
+            var booking = await _db.Bookings.Include(b => b.Equipment).FirstOrDefaultAsync(b => b.BookingId == id);
+            if (booking == null)
+                return ServiceResult<BookingDto>.NotFound("Booking not found.");
+
+            if (booking.Status != "Approved")
+                return ServiceResult<BookingDto>.BadRequest("Only approved bookings can be marked as returned.");
+
+            booking.Status = "Returned";
+            await _db.SaveChangesAsync();
+
+            return ServiceResult<BookingDto>.Ok(ToDto(booking, booking.Equipment?.EquipmentName));
+        }
+
+        // Two bookings overlap when each one starts before the other ends.
+        // ignoreBookingId lets an edited booking skip comparing against itself.
+        private Task<bool> IsAlreadyBookedAsync(int equipmentId, DateTime startDate, DateTime endDate, int? ignoreBookingId)
+        {
+            return _db.Bookings.AnyAsync(b =>
+                b.EquipmentId == equipmentId &&
+                b.BookingId != ignoreBookingId &&
+                (b.Status == "Pending" || b.Status == "Approved") &&
+                b.StartDate < endDate &&
+                b.EndDate > startDate);
         }
 
         private static BookingDto ToDto(Booking b, string? equipmentName) => new BookingDto

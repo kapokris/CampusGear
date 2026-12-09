@@ -8,5 +8,8 @@ namespace CampusGear.Api.Services
         Task<List<BookingDto>> GetBookingsAsync(int? userId, string? status);
         Task<BookingDto?> GetBookingAsync(int id);
         Task<ServiceResult<BookingDto>> ApproveBookingAsync(int id);
+        Task<ServiceResult<BookingDto>> CancelBookingAsync(int id);
+        Task<ServiceResult<BookingDto>> UpdateBookingAsync(int id, UpdateBookingRequest request);
+        Task<ServiceResult<BookingDto>> MarkReturnedAsync(int id);
     }
 }

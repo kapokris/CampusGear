@@ -52,6 +52,27 @@ namespace CampusGear.Api.Controller
             return ToResponse(await _bookings.ApproveBookingAsync(id));
         }
 
+        // PUT api/bookings/5/cancel
+        [HttpPut("{id}/cancel")]
+        public async Task<ActionResult<BookingDto>> CancelBooking(int id)
+        {
+            return ToResponse(await _bookings.CancelBookingAsync(id));
+        }
+
+        // PUT api/bookings/5   body: { "startDate": "2026-12-20", "duration": 2 }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<BookingDto>> UpdateBooking(int id, UpdateBookingRequest request)
+        {
+            return ToResponse(await _bookings.UpdateBookingAsync(id, request));
+        }
+
+        // PUT api/bookings/5/return
+        [HttpPut("{id}/return")]
+        public async Task<ActionResult<BookingDto>> MarkReturned(int id)
+        {
+            return ToResponse(await _bookings.MarkReturnedAsync(id));
+        }
+
         private ActionResult<BookingDto> ToResponse(ServiceResult<BookingDto> result)
         {
             return result.Succeeded ? result.Value! : ToErrorResponse(result);
