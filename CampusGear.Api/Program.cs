@@ -1,4 +1,5 @@
 using CampusGear.Api.Models;
+using CampusGear.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,10 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Service layer: controllers ask for the interface, ASP.NET hands them these classes.
+builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddScoped<IEquipmentService, EquipmentService>();
 
 var app = builder.Build();
 

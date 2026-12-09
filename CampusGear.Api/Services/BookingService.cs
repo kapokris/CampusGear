@@ -1,0 +1,109 @@
+using CampusGear.Api.Dtos;
+using CampusGear.Api.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace CampusGear.Api.Services
+{
+    public class BookingService : IBookingService
+    {
+        private readonly AppDbContext _db;
+
+        public BookingService(AppDbContext db)
+        {
+            _db = db;
+        }
+
+        public async Task<ServiceResult<BookingDto>> CreateBookingAsync(CreateBookingRequest request)
+        {
+            DateTime startDate = request.StartDate.Date;
+            DateTime endDate = startDate.AddDays(request.Duration * 7);
+
+            if (startDate < DateTime.Today)
+                return ServiceResult<BookingDto>.BadRequest("Start date cannot be in the past.");
+
+            var equipment = await _db.Equipments.FindAsync(request.EquipmentId);
+            if (equipment == null)
+                return ServiceResult<BookingDto>.NotFound("Equipment not found.");
+
+            if (!equipment.IsAvailable)
+                return ServiceResult<BookingDto>.BadRequest("This item is not available for booking.");
+
+            bool userExists = await _db.Users.AnyAsync(u => u.UserId == request.UserId);
+            if (!userExists)
+                return ServiceResult<BookingDto>.NotFound("User not found.");
+
+            // The rule: say no if the item is already booked for any part of that time.
+            // Two bookings overlap when each one starts before the other ends.
+            bool alreadyBooked = await _db.Bookings.AnyAsync(b =>
+                b.EquipmentId == request.EquipmentId &&
+                (b.Status == "Pending" || b.Status == "Approved") &&
+                b.StartDate < endDate &&
+                b.EndDate > startDate);
+
+            if (alreadyBooked)
+                return ServiceResult<BookingDto>.Conflict("This item is already booked for that time.");
+
+            var booking = new Booking
+            {
+                EquipmentId = request.EquipmentId,
+                UserId = request.UserId,
+                StartDate = startDate,
+                EndDate = endDate,
+                Duration = request.Duration,
+                Status = "Pending"
+            };
+
+            _db.Bookings.Add(booking);
+            await _db.SaveChangesAsync();
+
+            return ServiceResult<BookingDto>.Ok(ToDto(booking, equipment.EquipmentName));
+        }
+
+        public async Task<List<BookingDto>> GetBookingsAsync(int? userId, string? status)
+        {
+            var query = _db.Bookings.Include(b => b.Equipment).AsQueryable();
+
+            if (userId != null)
+                query = query.Where(b => b.UserId == userId);
+
+            if (!string.IsNullOrWhiteSpace(status))
+                query = query.Where(b => b.Status == status);
+
+            var bookings = await query.OrderBy(b => b.StartDate).ToListAsync();
+            return bookings.Select(b => ToDto(b, b.Equipment?.EquipmentName)).ToList();
+        }
+
+        public async Task<BookingDto?> GetBookingAsync(int id)
+        {
+            var booking = await _db.Bookings.Include(b => b.Equipment).FirstOrDefaultAsync(b => b.BookingId == id);
+            return booking == null ? null : ToDto(booking, booking.Equipment?.EquipmentName);
+        }
+
+        public async Task<ServiceResult<BookingDto>> ApproveBookingAsync(int id)
+        {
+            var booking = await _db.Bookings.Include(b => b.Equipment).FirstOrDefaultAsync(b => b.BookingId == id);
+            if (booking == null)
+                return ServiceResult<BookingDto>.NotFound("Booking not found.");
+
+            if (booking.Status != "Pending")
+                return ServiceResult<BookingDto>.BadRequest("Only pending bookings can be approved.");
+
+            booking.Status = "Approved";
+            await _db.SaveChangesAsync();
+
+            return ServiceResult<BookingDto>.Ok(ToDto(booking, booking.Equipment?.EquipmentName));
+        }
+
+        private static BookingDto ToDto(Booking b, string? equipmentName) => new BookingDto
+        {
+            BookingId = b.BookingId,
+            EquipmentId = b.EquipmentId,
+            EquipmentName = equipmentName ?? string.Empty,
+            UserId = b.UserId,
+            StartDate = b.StartDate,
+            EndDate = b.EndDate,
+            Duration = b.Duration,
+            Status = b.Status
+        };
+    }
+}
