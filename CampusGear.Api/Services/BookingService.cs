@@ -6,6 +6,8 @@ namespace CampusGear.Api.Services
 {
     public class BookingService : IBookingService
     {
+        public const int MaxActiveBookings = 3;
+
         private readonly AppDbContext _db;
 
         public BookingService(AppDbContext db)
@@ -31,6 +33,16 @@ namespace CampusGear.Api.Services
             bool userExists = await _db.Users.AnyAsync(u => u.UserId == request.UserId);
             if (!userExists)
                 return ServiceResult<BookingDto>.NotFound("User not found.");
+
+            // Rule: a student can have at most 3 active (Pending or Approved) bookings at once.
+            int activeCount = await _db.Bookings.CountAsync(b =>
+                b.UserId == request.UserId &&
+                (b.Status == "Pending" || b.Status == "Approved"));
+
+            if (activeCount >= MaxActiveBookings)
+                return ServiceResult<BookingDto>.BadRequest(
+                    $"You already have {activeCount} active bookings. The limit is {MaxActiveBookings}. " +
+                    "Return or cancel a booking before making a new one.");
 
             // The rule: say no if the item is already booked for any part of that time.
             // Two bookings overlap when each one starts before the other ends.
