@@ -29,3 +29,323 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+/* =========================================================
+   CampusGear Design System
+   ========================================================= */
+
+:root {
+    --cg-navy: #102c46;
+    --cg-navy-dark: #0b2035;
+    --cg-teal: #087f83;
+    --cg-teal-dark: #06676b;
+    --cg-teal-light: #ddf1f1;
+    --cg-gold: #ffc247;
+    --cg-background: #f3f7fa;
+    --cg-surface: #ffffff;
+    --cg-text: #102c46;
+    --cg-muted: #64748b;
+    --cg-border: #e2e8f0;
+    --cg-success: #15803d;
+    --cg-success-bg: #dcfce7;
+    --cg-warning: #92400e;
+    --cg-warning-bg: #fef3c7;
+    --cg-danger: #dc2626;
+    --cg-danger-bg: #fee2e2;
+    --cg-info: #1d4ed8;
+    --cg-info-bg: #dbeafe;
+    --cg-radius-sm: 8px;
+    --cg-radius-md: 12px;
+    --cg-radius-lg: 16px;
+    --cg-shadow-sm: 0 2px 6px rgba(16, 44, 70, 0.05);
+    --cg-shadow-md: 0 4px 16px rgba(16, 44, 70, 0.08);
+}
+
+/* Student page foundation */
+
+.cg-page {
+    color: var(--cg-text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 1.5rem 0 2.5rem;
+}
+
+.cg-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.cg-heading-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cg-page-title {
+    color: var(--cg-navy);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin: 0 0 0.25rem;
+}
+
+.cg-page-subtitle {
+    color: var(--cg-muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Reusable cards */
+
+.cg-card {
+    background: var(--cg-surface);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-lg);
+    box-shadow: var(--cg-shadow-sm);
+    padding: 1.5rem;
+}
+
+.cg-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    background: var(--cg-teal-light);
+    color: var(--cg-teal);
+    border-radius: var(--cg-radius-md);
+}
+
+.cg-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.cg-icon-box .cg-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.cg-muted {
+    color: var(--cg-muted);
+}
+
+/* Reusable buttons */
+
+.cg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--cg-radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cg-btn-primary {
+    background: var(--cg-navy);
+    color: #ffffff;
+    border-color: var(--cg-navy);
+}
+
+    .cg-btn-primary:hover {
+        background: var(--cg-navy-dark);
+        color: #ffffff;
+        border-color: var(--cg-navy-dark);
+    }
+
+.cg-btn-outline {
+    background: transparent;
+    color: var(--cg-teal);
+    border-color: var(--cg-teal);
+}
+
+    .cg-btn-outline:hover {
+        background: var(--cg-teal-light);
+        color: var(--cg-teal-dark);
+    }
+
+.cg-btn-danger {
+    background: transparent;
+    color: var(--cg-danger);
+    border-color: var(--cg-danger);
+}
+
+    .cg-btn-danger:hover {
+        background: var(--cg-danger-bg);
+        color: #b91c1c;
+    }
+
+.cg-btn-secondary {
+    background: var(--cg-surface);
+    color: var(--cg-muted);
+    border-color: var(--cg-border);
+}
+
+    .cg-btn-secondary:hover {
+        background: var(--cg-background);
+        color: var(--cg-navy);
+    }
+
+.cg-btn:focus-visible {
+    outline: 3px solid var(--cg-teal);
+    outline-offset: 3px;
+}
+
+.cg-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Booking status indicators */
+
+.cg-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cg-status-pending {
+    background: var(--cg-warning-bg);
+    color: var(--cg-warning);
+}
+
+.cg-status-approved,
+.cg-status-available {
+    background: var(--cg-success-bg);
+    color: var(--cg-success);
+}
+
+.cg-status-returned {
+    background: var(--cg-info-bg);
+    color: var(--cg-info);
+}
+
+.cg-status-rejected,
+.cg-status-unavailable {
+    background: var(--cg-danger-bg);
+    color: #b91c1c;
+}
+
+.cg-status-cancelled,
+.cg-status-neutral {
+    background: #e9eef3;
+    color: #475569;
+}
+
+/* Student form controls */
+
+.cg-page .form-control,
+.cg-page .form-select {
+    min-height: 44px;
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-sm);
+    color: var(--cg-text);
+    background-color: var(--cg-surface);
+}
+
+    .cg-page .form-control:focus,
+    .cg-page .form-select:focus {
+        border-color: var(--cg-teal);
+        box-shadow: 0 0 0 3px rgba(8, 127, 131, 0.12);
+    }
+
+.cg-page .form-label {
+    color: var(--cg-navy);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Feedback messages */
+
+.cg-page .alert {
+    border-radius: var(--cg-radius-md);
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.cg-page .alert-success {
+    background: var(--cg-success-bg);
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.cg-page .alert-danger {
+    background: var(--cg-danger-bg);
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+/* Empty states */
+
+.cg-empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: var(--cg-surface);
+    border: 1px dashed #b8c9d8;
+    border-radius: var(--cg-radius-lg);
+}
+
+    .cg-empty-state .cg-icon {
+        width: 36px;
+        height: 36px;
+        color: var(--cg-teal);
+        margin-bottom: 1rem;
+    }
+
+    .cg-empty-state h3 {
+        color: var(--cg-navy);
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .cg-empty-state p {
+        color: var(--cg-muted);
+        font-size: 0.9rem;
+    }
+
+/* Responsive adjustments */
+
+@media (max-width: 575.98px) {
+    .cg-page {
+        padding-top: 1rem;
+    }
+
+    .cg-page-header {
+        align-items: flex-start;
+    }
+
+    .cg-card {
+        padding: 1rem;
+    }
+
+    .cg-icon-box {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-btn {
+        transition: none;
+    }
+}
