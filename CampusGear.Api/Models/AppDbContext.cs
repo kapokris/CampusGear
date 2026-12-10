@@ -10,6 +10,8 @@ namespace CampusGear.Api.Models
         public DbSet<Category> Categories { get; set; }
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Equipment> Equipments { get; set; }
+        public DbSet<MaintenanceRecord> MaintenanceRecords { get; set; }
+        public DbSet<LateFee> LateFees { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

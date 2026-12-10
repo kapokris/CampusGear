@@ -181,6 +181,62 @@ namespace CampusGear.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("CampusGear.Api.Models.LateFee", b =>
+                {
+                    b.Property<int>("LateFeeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LateFeeId"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<DateTime>("AssessedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsPaid")
+                        .HasColumnType("bit");
+
+                    b.HasKey("LateFeeId");
+
+                    b.HasIndex("BookingId");
+
+                    b.ToTable("LateFees");
+                });
+
+            modelBuilder.Entity("CampusGear.Api.Models.MaintenanceRecord", b =>
+                {
+                    b.Property<int>("MaintenanceRecordId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaintenanceRecordId"));
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("EquipmentId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("MaintenanceRecordId");
+
+                    b.HasIndex("EquipmentId");
+
+                    b.ToTable("MaintenanceRecords");
+                });
+
             modelBuilder.Entity("CampusGear.Api.Models.User", b =>
                 {
                     b.Property<int>("UserId")
@@ -256,6 +312,28 @@ namespace CampusGear.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("CampusGear.Api.Models.LateFee", b =>
+                {
+                    b.HasOne("CampusGear.Api.Models.Booking", "Booking")
+                        .WithMany()
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+                });
+
+            modelBuilder.Entity("CampusGear.Api.Models.MaintenanceRecord", b =>
+                {
+                    b.HasOne("CampusGear.Api.Models.Equipment", "Equipment")
+                        .WithMany()
+                        .HasForeignKey("EquipmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Equipment");
                 });
 
             modelBuilder.Entity("CampusGear.Api.Models.Category", b =>
