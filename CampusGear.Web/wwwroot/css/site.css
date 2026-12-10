@@ -907,3 +907,209 @@ body {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* =========================================================
+   CampusGear Equipment Catalogue
+   ========================================================= */
+
+.cg-catalogue-filters {
+    margin-bottom: 1.75rem;
+}
+
+.cg-catalogue-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+    .cg-catalogue-filter-actions .cg-btn {
+        min-height: 44px;
+    }
+
+.cg-catalogue-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    color: var(--cg-muted);
+    font-size: 0.875rem;
+}
+
+/* Equipment grid */
+
+.cg-equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.cg-equipment-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--cg-surface);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-lg);
+    box-shadow: var(--cg-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+    .cg-equipment-card:hover {
+        border-color: #c5d5e1;
+        box-shadow: var(--cg-shadow-md);
+    }
+
+/* Equipment illustration */
+
+.cg-equipment-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    padding: 2rem;
+    background: linear-gradient( 135deg, #e8f4f5, #dbe9f0 );
+    color: var(--cg-teal);
+}
+
+    .cg-equipment-visual .cg-icon {
+        width: 76px;
+        height: 76px;
+        stroke-width: 1.3;
+    }
+
+    .cg-equipment-visual .cg-status {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+
+/* Equipment card content */
+
+.cg-equipment-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.cg-equipment-category {
+    color: var(--cg-teal-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+}
+
+.cg-equipment-name {
+    color: var(--cg-navy);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.cg-equipment-description {
+    color: var(--cg-muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* Equipment metadata */
+
+.cg-equipment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 0;
+    margin-top: auto;
+    border-top: 1px solid var(--cg-border);
+}
+
+.cg-equipment-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+    .cg-equipment-detail .cg-icon {
+        width: 18px;
+        height: 18px;
+        color: var(--cg-teal);
+        margin-top: 0.15rem;
+    }
+
+.cg-equipment-detail-label {
+    display: block;
+    color: var(--cg-muted);
+    font-size: 0.75rem;
+    margin-bottom: 0.15rem;
+}
+
+.cg-equipment-detail-value {
+    display: block;
+    color: var(--cg-navy);
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Equipment booking actions */
+
+.cg-equipment-actions {
+    padding-top: 1rem;
+    border-top: 1px solid var(--cg-border);
+}
+
+    .cg-equipment-actions .cg-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+.cg-equipment-unavailable {
+    background: #e9eef3;
+    color: #64748b;
+    border-color: var(--cg-border);
+}
+
+/* Responsive equipment grid */
+
+@media (max-width: 1199.98px) {
+    .cg-equipment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cg-equipment-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .cg-equipment-visual {
+        min-height: 145px;
+    }
+
+    .cg-equipment-content {
+        padding: 1.25rem;
+    }
+
+    .cg-catalogue-filter-actions .cg-btn {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-equipment-card {
+        transition: none;
+    }
+}

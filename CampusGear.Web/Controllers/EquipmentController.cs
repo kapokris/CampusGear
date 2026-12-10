@@ -43,6 +43,20 @@ namespace CampusGear.Web.Controllers
                 equipment = new List<EquipmentDto>();
             }
 
+            // Build category options before applying equipment filters.
+            ViewBag.Categories = equipment
+                .Where(e => e.CategoryId > 0 &&
+                            !string.IsNullOrWhiteSpace(e.CategoryName))
+                .GroupBy(e => e.CategoryId)
+                .Select(g => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem
+                {
+                    Value = g.Key.ToString(),
+                    Text = g.First().CategoryName,
+                    Selected = categoryId == g.Key
+                })
+                .OrderBy(c => c.Text)
+                .ToList();
+
             if (!string.IsNullOrWhiteSpace(search))
             {
                 equipment = equipment
