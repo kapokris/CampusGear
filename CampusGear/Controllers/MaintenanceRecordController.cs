@@ -4,16 +4,16 @@ using Microsoft.EntityFrameworkCore;
 using CampusGear.models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-public class MaintenanceRecordsController : Controller
+public class MaintenanceRecordController : Controller
 {
     private readonly AppDbContext _context;
 
-    public MaintenanceRecordsController(AppDbContext context)
+    public MaintenanceRecordController(AppDbContext context)
     {
         _context = context;
     }
 
-    // GET: MAINTENANCERECORDS
+    // GET: MAINTENANCERECORD
     public async Task<IActionResult> Index()    
     {
         return View(await _context.MaintenanceRecords
@@ -21,7 +21,7 @@ public class MaintenanceRecordsController : Controller
        .ToListAsync());
     }
 
-    // GET: MAINTENANCERECORDS/Details/5
+    // GET: MAINTENANCERECORD/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -52,7 +52,7 @@ public class MaintenanceRecordsController : Controller
         return View();
     }
 
-    // POST: MAINTENANCERECORDS/Create
+    // POST: MAINTENANCERECORD/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
@@ -119,7 +119,7 @@ public class MaintenanceRecordsController : Controller
 
         return RedirectToAction(nameof(Index));
     }
-    // GET: MAINTENANCERECORDS/Edit/5
+    // GET: MAINTENANCERECORD/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -138,7 +138,7 @@ public class MaintenanceRecordsController : Controller
         return View(maintenancerecord);
     }
 
-    // POST: MAINTENANCERECORDS/Edit/5
+    // POST: MAINTENANCERECORD/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
@@ -173,7 +173,7 @@ public class MaintenanceRecordsController : Controller
 
    
 
-    // GET: MAINTENANCERECORDS/Delete/5
+    // GET: MAINTENANCERECORD/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)

@@ -1,0 +1,57 @@
+﻿@using CampusGear.models
+
+<h1>Admin Reports</h1>
+
+<hr />
+
+<h2>Most Borrowed Items</h2>
+
+<table class="table">
+    <tr>
+        <th>Equipment ID</th>
+        <th>Equipment Name</th>
+        <th>Total Bookings</th>
+    </tr>
+
+    @foreach (Equipment item in ViewBag.MostBorrowed)
+    {
+        <tr>
+            <td>@item.EquipmentId</td>
+            <td>@item.EquipmentName</td>
+            <td>@item.Bookings.Count(b => b.Status == "Borrowed" || b.Status == "Returned")</td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<h2>Overdue Bookings</h2>
+
+<table class="table">
+    <tr>
+        <th>Booking ID</th>
+        <th>User ID</th>
+        <th>Equipment</th>
+        <th>Booking Date</th>
+        <th>Due Date</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (Booking item in ViewBag.OverdueBookings)
+    {
+        <tr>
+            <td>@item.BookingId</td>
+            <td>@item.UserId</td>
+            <td>@item.Equipment.EquipmentName</td>
+            <td>@item.BookingDate.ToShortDateString()</td>
+            <td>@item.BookingDate.AddDays(item.Duration * 7).ToShortDateString()</td>
+            <td>Overdue</td>
+        </tr>
+    }
+</table>
+
+<hr />
+
+<h2>Total Late Fees</h2>
+
+<p>$@ViewBag.TotalLateFees</p>
