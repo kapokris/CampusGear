@@ -74,6 +74,7 @@ else
                 <th>Start</th>
                 <th>End</th>
                 <th>Status</th>
+                <th>Late fee</th>
                 <th></th>
             </tr>
         </thead>
@@ -87,6 +88,7 @@ else
                     <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
                     <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
                     <td>@item.Status</td>
+                    <td>@(item.LateFee > 0 ? "$" + item.LateFee.ToString("0.00") : "-")</td>
                     <td>
                         <form asp-action="MarkReturned" asp-route-id="@item.BookingId" method="post">
                             <button type="submit" class="btn btn-primary">Mark as Returned</button>

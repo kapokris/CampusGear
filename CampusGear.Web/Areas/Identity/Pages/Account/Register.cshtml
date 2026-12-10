@@ -1,0 +1,100 @@
+@page
+@model CampusGear.Web.Areas.Identity.Pages.Account.RegisterModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="cg-page">
+
+    <div class="cg-page-header">
+
+        <div class="cg-heading-group">
+
+            <div class="cg-icon-box">
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 21a8 8 0 0 1 16 0" />
+                </svg>
+            </div>
+
+            <div>
+                <h1 class="cg-page-title">Create a student account</h1>
+
+                <p class="cg-page-subtitle">
+                    Register to browse equipment and make bookings.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <section class="cg-card cg-booking-form-card">
+
+        <form asp-route-returnUrl="@Model.ReturnUrl" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="cg-form-field">
+                <label asp-for="Input.FirstName" class="form-label"></label>
+                <input asp-for="Input.FirstName" class="form-control" autocomplete="given-name" />
+                <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="cg-form-field">
+                <label asp-for="Input.LastName" class="form-label"></label>
+                <input asp-for="Input.LastName" class="form-control" autocomplete="family-name" />
+                <span asp-validation-for="Input.LastName" class="text-danger"></span>
+            </div>
+
+            <div class="cg-form-field">
+                <label asp-for="Input.StudentNumber" class="form-label"></label>
+                <input asp-for="Input.StudentNumber" class="form-control" />
+                <span asp-validation-for="Input.StudentNumber" class="text-danger"></span>
+            </div>
+
+            <div class="cg-form-field">
+                <label asp-for="Input.Email" class="form-label"></label>
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="cg-form-field">
+                <label asp-for="Input.Password" class="form-label"></label>
+                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+                <span class="cg-field-help">At least 6 characters, with an uppercase letter, a number and a symbol.</span>
+            </div>
+
+            <div class="cg-form-field">
+                <label asp-for="Input.ConfirmPassword" class="form-label"></label>
+                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" />
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <div class="cg-booking-form-actions">
+                <button type="submit" class="cg-btn cg-btn-primary">Register</button>
+
+                <a asp-area="Identity" asp-page="/Account/Login" class="cg-btn cg-btn-secondary">
+                    I already have an account
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

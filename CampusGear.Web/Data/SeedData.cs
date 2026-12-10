@@ -19,7 +19,8 @@ namespace CampusGear.Web.Data
                 }
             }
 
-            await AddUser(userManager, "student@campusgear.com", "Student");
+            await AddUser(userManager, "student@campus.ca", "Student");
+            await AddUser(userManager, "student2@campus.ca", "Student");
             await AddUser(userManager, "staff@campusgear.com", "Staff");
             await AddUser(userManager, "admin@campusgear.com", "Admin");
         }

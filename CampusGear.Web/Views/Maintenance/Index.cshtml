@@ -1,0 +1,120 @@
+@model List<MaintenanceRecordDto>
+
+@{
+    ViewData["Title"] = "Maintenance";
+}
+
+<div class="cg-page">
+
+    <div class="cg-page-header">
+
+        <div class="cg-heading-group">
+
+            <div class="cg-icon-box">
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" />
+                </svg>
+            </div>
+
+            <div>
+                <h1 class="cg-page-title">Maintenance</h1>
+
+                <p class="cg-page-subtitle">
+                    Equipment that is being repaired. It can't be booked until the work is completed.
+                </p>
+            </div>
+
+        </div>
+
+        <a asp-action="Create" class="cg-btn cg-btn-primary">Log maintenance</a>
+
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <div class="cg-empty-state">
+            <p>No maintenance records yet.</p>
+        </div>
+    }
+    else
+    {
+        <section class="cg-card">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Equipment</th>
+                        <th>Description</th>
+                        <th>Started</th>
+                        <th>Completed</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.EquipmentName</td>
+                            <td>@item.Description</td>
+                            <td>@item.StartedAt.ToString("yyyy-MM-dd")</td>
+                            <td>@(item.CompletedAt.HasValue ? item.CompletedAt.Value.ToString("yyyy-MM-dd") : "-")</td>
+                            <td>
+                                @if (item.IsCompleted)
+                                {
+                                    <span class="cg-status cg-status-returned">Completed</span>
+                                }
+                                else
+                                {
+                                    <span class="cg-status cg-status-pending">In progress</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <a asp-action="Edit" asp-route-id="@item.MaintenanceRecordId"
+                                       class="cg-btn cg-btn-outline">Edit</a>
+
+                                    @if (!item.IsCompleted)
+                                    {
+                                        <form asp-action="Complete" asp-route-id="@item.MaintenanceRecordId" method="post">
+                                            <button type="submit" class="cg-btn cg-btn-primary">Complete</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Delete" asp-route-id="@item.MaintenanceRecordId" method="post"
+                                              onsubmit="return confirm('Delete this maintenance record?');">
+                                            <button type="submit" class="cg-btn cg-btn-danger">Delete</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </section>
+    }
+
+</div>

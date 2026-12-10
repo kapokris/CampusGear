@@ -1,0 +1,109 @@
+@model ReportDto
+
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="cg-page">
+
+    <div class="cg-page-header">
+
+        <div class="cg-heading-group">
+            <div>
+                <h1 class="cg-page-title">Admin reports</h1>
+
+                <p class="cg-page-subtitle">
+                    Most borrowed equipment, overdue bookings and late fees.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ErrorMessage</div>
+    }
+
+    <section class="cg-card mb-4">
+        <h2 class="cg-form-card-title">Late fees</h2>
+
+        <div class="d-flex flex-wrap gap-5 mt-2">
+            <div>
+                <span class="cg-booking-label">Total charged</span>
+                <div class="cg-booking-value">$@Model.TotalLateFees.ToString("0.00")</div>
+            </div>
+            <div>
+                <span class="cg-booking-label">Unpaid</span>
+                <div class="cg-booking-value">$@Model.UnpaidLateFees.ToString("0.00")</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cg-card mb-4">
+        <h2 class="cg-form-card-title">Most borrowed items</h2>
+
+        @if (Model.MostBorrowed.Count == 0)
+        {
+            <p class="cg-muted">No bookings yet.</p>
+        }
+        else
+        {
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Equipment</th>
+                        <th>Total bookings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.MostBorrowed)
+                    {
+                        <tr>
+                            <td>@item.EquipmentName</td>
+                            <td>@item.TotalBookings</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <section class="cg-card">
+        <h2 class="cg-form-card-title">Overdue bookings</h2>
+
+        @if (Model.OverdueBookings.Count == 0)
+        {
+            <p class="cg-muted">No overdue bookings.</p>
+        }
+        else
+        {
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th>Booking</th>
+                        <th>User Id</th>
+                        <th>Equipment</th>
+                        <th>Due date</th>
+                        <th>Days overdue</th>
+                        <th>Late fee so far</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OverdueBookings)
+                    {
+                        <tr>
+                            <td>#@item.BookingId</td>
+                            <td>@item.UserId</td>
+                            <td>@item.EquipmentName</td>
+                            <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                            <td>@item.DaysOverdue</td>
+                            <td>$@item.LateFeeSoFar.ToString("0.00")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+
+</div>

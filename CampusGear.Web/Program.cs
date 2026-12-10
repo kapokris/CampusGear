@@ -29,6 +29,24 @@ builder.Services.AddHttpClient<IStaffBookingService, StaffBookingService>(client
         builder.Configuration["ApiSettings:BaseUrl"]!);
 });
 
+builder.Services.AddHttpClient<IUserApiService, UserApiService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!);
+});
+
+builder.Services.AddHttpClient<IMaintenanceApiService, MaintenanceApiService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!);
+});
+
+builder.Services.AddHttpClient<IReportApiService, ReportApiService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!);
+});
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

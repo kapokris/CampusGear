@@ -1,0 +1,59 @@
+@model CampusGear.Web.ViewModels.MaintenanceFormViewModel
+
+@{
+    ViewData["Title"] = "Edit maintenance";
+}
+
+<div class="cg-page">
+
+    <div class="cg-page-header">
+
+        <div class="cg-heading-group">
+            <div>
+                <h1 class="cg-page-title">Edit maintenance</h1>
+
+                <p class="cg-page-subtitle">
+                    Only the description can be changed.
+                </p>
+            </div>
+        </div>
+
+        <a asp-action="Index" class="cg-btn cg-btn-secondary">Back to list</a>
+
+    </div>
+
+    <section class="cg-card cg-booking-form-card">
+
+        <form asp-action="Edit" asp-route-id="@Model.MaintenanceRecordId" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <input type="hidden" asp-for="MaintenanceRecordId" />
+            <input type="hidden" asp-for="EquipmentId" />
+
+            <div class="cg-selected-equipment">
+                <div class="cg-selected-equipment-content">
+                    <span class="cg-selected-equipment-label">Equipment</span>
+                    <h3 class="cg-selected-equipment-name">@Model.EquipmentName</h3>
+                </div>
+            </div>
+
+            <div class="cg-form-field">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="cg-booking-form-actions">
+                <button type="submit" class="cg-btn cg-btn-primary">Save changes</button>
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

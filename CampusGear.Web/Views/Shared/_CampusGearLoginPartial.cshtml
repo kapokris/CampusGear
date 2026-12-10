@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @inject SignInManager<IdentityUser> SignInManager
 
 <ul class="navbar-nav cg-account-nav">
@@ -74,6 +74,27 @@
                            asp-controller="Staff"
                            asp-action="Index">
                             Staff Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item"
+                           asp-area=""
+                           asp-controller="Maintenance"
+                           asp-action="Index">
+                            Maintenance
+                        </a>
+                    </li>
+                }
+
+                @if (User.IsInRole("Admin"))
+                {
+                    <li>
+                        <a class="dropdown-item"
+                           asp-area=""
+                           asp-controller="Reports"
+                           asp-action="Index">
+                            Reports
                         </a>
                     </li>
                 }
