@@ -1,0 +1,21 @@
+@model CampusGear.models.MaintenanceRecord
+
+<h1>Edit Maintenance Record</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.MaintenanceRecordId" method="post">
+
+    <input type="hidden" asp-for="MaintenanceRecordId" />
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <input asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Save</button>
+
+    <a asp-action="Index">Back to List</a>
+
+</form>

@@ -2,5 +2,6 @@
   <Project Path="CampusGear.Api/CampusGear.Api.csproj" />
   <Project Path="CampusGear.Data/CampusGear.Data.csproj" />
   <Project Path="CampusGear.Services/CampusGear.Services.csproj" />
+  <Project Path="CampusGear.Web.Tests/CampusGear.Web.Tests.csproj" />
   <Project Path="CampusGear.Web/CampusGear.Web.csproj" />
 </Solution>

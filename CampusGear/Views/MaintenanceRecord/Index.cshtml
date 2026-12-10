@@ -1,0 +1,65 @@
+@model IEnumerable<CampusGear.models.MaintenanceRecord>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Maintenance Records</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Equipment ID</th>
+            <th>Equipment Name</th>
+            <th>Description</th>
+            <th>Start Date</th>
+            <th>Completion Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EquipmentId</td>
+                <td>@item.Equipment.EquipmentName</td>
+                <td>@item.Description</td>
+                <td>@item.StartedAt</td>
+                <td>@item.CompletedAt</td>
+
+                <td>
+                    @if (item.CompletedAt == null)
+                    {
+                        <span>In Progress</span>
+                    }
+                    else
+                    {
+                        <span>Completed</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.MaintenanceRecordId">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.MaintenanceRecordId">Details</a>
+
+                    @if (item.CompletedAt == null)
+                    {
+                        <form asp-action="Complete" asp-route-id="@item.MaintenanceRecordId" method="post">
+                            <button type="submit" class="btn btn-success">Complete</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.MaintenanceRecordId">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
