@@ -1,6 +1,7 @@
 ﻿using CampusGear.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using CampusGear.Web.ViewModels;
+using System.Text.Json;
 
 namespace CampusGear.Web.Controllers
 {
@@ -165,7 +166,9 @@ namespace CampusGear.Web.Controllers
                 return RedirectToAction("Index");
             }
 
-            ModelState.AddModelError("", "Unable to submit booking. Please try again");
+            string errorMessage = await GetApiErrorMessage(response, "Unable to submit booking. Please try again.");
+
+            ModelState.AddModelError("", errorMessage);
 
             await LoadEquipmentName(model);
             return View(model);
@@ -194,6 +197,80 @@ namespace CampusGear.Web.Controllers
             }
 
             return View(bookings);
+        }
+
+        private async Task<string> GetApiErrorMessage(HttpResponseMessage response, string fallbackMessage)
+        {
+            // Avoid exposing internal server errors to students.
+            if ((int)response.StatusCode >= 500)
+            {
+                return fallbackMessage;
+            }
+
+            string content = await response.Content.ReadAsStringAsync();
+
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                return fallbackMessage;
+            }
+
+            try
+            {
+                using var document = JsonDocument.Parse(content);
+                var root = document.RootElement;
+
+                if (root.ValueKind == JsonValueKind.String)
+                {
+                    return root.GetString() ?? fallbackMessage;
+                }
+
+                if (root.ValueKind == JsonValueKind.Object)
+                {
+                    if (root.TryGetProperty("errors", out var errors) &&
+                        errors.ValueKind == JsonValueKind.Object)
+                    {
+                        var messages = new List<string>();
+
+                        foreach (var error in errors.EnumerateObject())
+                        {
+                            if (error.Value.ValueKind == JsonValueKind.Array)
+                            {
+                                foreach (var message in error.Value.EnumerateArray())
+                                {
+                                    if (message.ValueKind == JsonValueKind.String)
+                                    {
+                                        messages.Add(message.GetString()!);
+                                    }
+                                }
+                            }
+                        }
+
+                        if (messages.Count > 0)
+                        {
+                            return string.Join(" ", messages);
+                        }
+                    }
+
+                    foreach (var property in new[] { "message", "detail", "title" })
+                    {
+                        if (root.TryGetProperty(property, out var value) &&
+                            value.ValueKind == JsonValueKind.String)
+                        {
+                            return value.GetString() ?? fallbackMessage;
+                        }
+                    }
+                }
+            }
+            catch (JsonException)
+            {
+                // The API may return a plain-text error message.
+                if (response.Content.Headers.ContentType?.MediaType == "text/plain")
+                {
+                    return content;
+                }
+            }
+
+            return fallbackMessage;
         }
 
         // Helper method

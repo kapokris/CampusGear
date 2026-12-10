@@ -12,7 +12,13 @@
 <form asp-controller="Equipment" asp-action="Book" method="post">
     <input type="hidden" asp-for="EquipmentId" />
 
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All"
+             class="alert alert-danger"
+             role="alert">
+        </div>
+    }
 
     <div class="mb-3">
         <label asp-for="Duration" class="form-label"></label>
