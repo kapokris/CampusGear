@@ -2,141 +2,493 @@
 
 @{
     ViewData["Title"] = "My Bookings";
+
+    var statuses = new[]
+    {
+        "Pending",
+        "Approved",
+        "Returned",
+        "Cancelled",
+        "Rejected"
+    };
+
+    bool hasLoadError = ViewBag.ErrorMessage != null;
 }
 
-<h2>My Bookings</h2>
-<hr />
+<section class="cg-page">
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success" role="alert">
-        @TempData["SuccessMessage"]
+    <!-- Page heading -->
+
+    <div class="cg-page-header">
+
+        <div class="cg-heading-group">
+
+            <div class="cg-icon-box">
+
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M16 3v4M8 3v4M3 10h18" />
+                    <path d="m9 15 2 2 4-4" />
+
+                </svg>
+
+            </div>
+
+            <div>
+                <h1 class="cg-page-title">My Bookings</h1>
+
+                <p class="cg-page-subtitle">
+                    View and manage your equipment bookings.
+                </p>
+            </div>
+
+        </div>
+
+        <a asp-controller="Equipment"
+           asp-action="Index"
+           class="cg-btn cg-btn-primary">
+
+            <svg class="cg-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 aria-hidden="true">
+
+                <path d="M12 5v14M5 12h14" />
+
+            </svg>
+
+            Browse Equipment
+
+        </a>
+
     </div>
-}
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger" role="alert">
-        @TempData["ErrorMessage"]
-    </div>
-}
+    <!-- Feedback messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
 
-@if (ViewBag.ErrorMessage != null)
-{
-    <div class="alert alert-danger" role="alert">
-        @ViewBag.ErrorMessage
-    </div>
-}
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
 
-@if (Model.Count == 0 && ViewBag.ErrorMessage == null)
-{
-    <p>You currently have no bookings.</p>
-}
-else if (Model.Count > 0)
-{
-    <div class="table-responsive">
-        <table class="table table-striped align-middle">
-            <thead>
-                <tr>
-                    <th>Booking ID</th>
-                    <th>Equipment</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>Duration (Weeks)</th>
-                    <th>Status</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
+    @if (hasLoadError)
+    {
+        <div class="alert alert-danger" role="alert">
+            @ViewBag.ErrorMessage
+        </div>
 
-            <tbody>
-                @foreach (var booking in Model)
+        <a asp-controller="Equipment"
+           asp-action="MyBookings"
+           class="cg-btn cg-btn-outline">
+            Try Again
+        </a>
+    }
+
+    @if (!hasLoadError && Model.Count == 0)
+    {
+        <!-- No bookings -->
+
+        <div class="cg-empty-state">
+
+            <svg class="cg-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+
+            </svg>
+
+            <h3>No bookings yet</h3>
+
+            <p>
+                Browse the equipment catalogue to make your first booking.
+            </p>
+
+            <a asp-controller="Equipment"
+               asp-action="Index"
+               class="cg-btn cg-btn-primary">
+                Browse Equipment
+            </a>
+
+        </div>
+    }
+    else if (!hasLoadError && Model.Count > 0)
+    {
+        <!-- Status filters and search -->
+
+        <div class="cg-bookings-toolbar">
+
+            <div class="cg-booking-filters"
+                 role="group"
+                 aria-label="Filter bookings by status">
+
+                <button type="button"
+                        class="cg-filter-btn active"
+                        data-booking-filter="all"
+                        aria-pressed="true">
+
+                    All
+
+                    <span class="cg-filter-count">
+                        @Model.Count
+                    </span>
+
+                </button>
+
+                @foreach (var status in statuses)
                 {
-                    bool isPending = string.Equals(booking.Status, "Pending", StringComparison.OrdinalIgnoreCase);
+                    int count = Model.Count(b =>
+                    string.Equals(
+                    b.Status,
+                    status,
+                    StringComparison.OrdinalIgnoreCase));
 
-                    bool isApproved = string.Equals(booking.Status, "Approved", StringComparison.OrdinalIgnoreCase);
+                    if (status == "Rejected" && count == 0)
+                    {
+                        continue;
+                    }
 
-                    <tr>
-                        <td>@booking.BookingId</td>
-                        <td>@booking.EquipmentName</td>
-                        <td>@booking.StartDate.ToString("yyyy-MM-dd")</td>
-                        <td>@booking.EndDate.ToString("yyyy-MM-dd")</td>
-                        <td>@booking.Duration</td>
+                    <button type="button"
+                            class="cg-filter-btn"
+                            data-booking-filter="@status.ToLowerInvariant()"
+                            aria-pressed="false">
 
-                        <td>
-                            @if (isApproved)
-                            {
-                                <span class="badge bg-success">
-                                    @booking.Status
-                                </span>
-                            }
-                            else if (isPending)
-                            {
-                                <span class="badge bg-warning text-dark">
-                                    @booking.Status
-                                </span>
-                            }
-                            else if (string.Equals(booking.Status, "Rejected", StringComparison.OrdinalIgnoreCase))
-                            {
-                                <span class="badge bg-danger">
-                                    @booking.Status
-                                </span>
-                            }
-                            else if (string.Equals(booking.Status, "Returned", StringComparison.OrdinalIgnoreCase))
-                            {
-                                <span class="badge bg-info text-dark">
-                                    @booking.Status
-                                </span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-secondary">
-                                    @booking.Status
-                                </span>
-                            }
-                        </td>
+                        @status
 
-                        <td>
-                            <div class="d-flex flex-wrap gap-2">
-                                @if (isPending)
-                                {
-                                    <a asp-controller="Equipment"
-                                       asp-action="EditBooking"
-                                       asp-route-id="@booking.BookingId"
-                                       class="btn btn-sm btn-outline-primary">
-                                        Edit
-                                    </a>
-                                }
+                        <span class="cg-filter-count">
+                            @count
+                        </span>
 
-                                @if (isPending || isApproved)
-                                {
-                                    <form asp-controller="Equipment"
-                                          asp-action="CancelBooking"
-                                          asp-route-id="@booking.BookingId"
-                                          method="post"
-                                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
-
-                                        <button type="submit"
-                                                class="btn btn-sm btn-outline-danger">
-                                            Cancel
-                                        </button>
-                                    </form>
-                                }
-
-                                @if (!isPending && !isApproved)
-                                {
-                                    <span class="text-muted">—</span>
-                                }
-                            </div>
-                        </td>
-                    </tr>
+                    </button>
                 }
-            </tbody>
-        </table>
-    </div>
-}
 
-<a asp-controller="Equipment"
-   asp-action="Index"
-   class="btn btn-secondary">
-    Browse Equipment
-</a>
+            </div>
+
+            <div class="cg-booking-search">
+
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 5 5" />
+
+                </svg>
+
+                <input type="search"
+                       id="bookingSearch"
+                       class="form-control"
+                       placeholder="Search bookings..."
+                       aria-label="Search by equipment name or booking ID" />
+
+            </div>
+
+        </div>
+
+        <!-- Results summary -->
+
+        <p id="bookingResults"
+           class="cg-booking-results"
+           role="status"
+           aria-live="polite">
+
+            Showing @Model.Count of @Model.Count bookings
+
+        </p>
+
+        <!-- Booking cards -->
+
+        <div class="cg-booking-list" id="bookingList">
+
+            @foreach (var booking in Model)
+            {
+                string status =
+                (booking.Status ?? string.Empty)
+                .Trim()
+                .ToLowerInvariant();
+
+                bool isPending = status == "pending";
+                bool isApproved = status == "approved";
+
+                string statusClass = status switch
+                {
+                    "pending" => "cg-status-pending",
+                    "approved" => "cg-status-approved",
+                    "returned" => "cg-status-returned",
+                    "cancelled" => "cg-status-cancelled",
+                    "rejected" => "cg-status-rejected",
+                    _ => "cg-status-neutral"
+                };
+
+                <article class="cg-booking-card"
+                         data-booking-status="@status"
+                         data-booking-name="@booking.EquipmentName"
+                         data-booking-id="@booking.BookingId">
+
+                    <!-- Equipment -->
+
+                    <div class="cg-booking-equipment">
+
+                        <div class="cg-icon-box">
+
+                            <svg class="cg-icon"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.6"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+                                <path d="M3 8v9l9 5 9-5V8" />
+                                <path d="M12 13v9" />
+                                <path d="m7.5 5.5 9 5" />
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <h2 class="cg-booking-name">
+                                @booking.EquipmentName
+                            </h2>
+
+                            <span class="cg-booking-id">
+                                Booking #@booking.BookingId
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Booking dates -->
+
+                    <div>
+
+                        <span class="cg-booking-label">
+                            Booking Period
+                        </span>
+
+                        <div class="cg-booking-date">
+
+                            <svg class="cg-icon"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <rect x="3" y="5" width="18" height="16" rx="2" />
+                                <path d="M16 3v4M8 3v4M3 10h18" />
+
+                            </svg>
+
+                            <span class="cg-booking-value">
+                                @booking.StartDate.ToString("MMM d, yyyy")
+                            </span>
+
+                        </div>
+
+                        <div class="cg-booking-date mt-1">
+
+                            <svg class="cg-icon"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <rect x="3" y="5" width="18" height="16" rx="2" />
+                                <path d="M16 3v4M8 3v4M3 10h18" />
+
+                            </svg>
+
+                            <span class="cg-booking-value">
+                                @booking.EndDate.ToString("MMM d, yyyy")
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Duration -->
+
+                    <div>
+
+                        <span class="cg-booking-label">
+                            Duration
+                        </span>
+
+                        <span class="cg-booking-value">
+                            @booking.Duration
+                            @(booking.Duration == 1 ? "week" : "weeks")
+                        </span>
+
+                    </div>
+
+                    <!-- Status -->
+
+                    <div>
+
+                        <span class="cg-booking-label">
+                            Status
+                        </span>
+
+                        <span class="cg-status @statusClass">
+                            @(string.IsNullOrWhiteSpace(booking.Status)
+                                ? "Unknown"
+                                : booking.Status)
+                        </span>
+
+                    </div>
+
+                    <!-- Booking actions -->
+
+                    <div class="cg-booking-actions">
+
+                        @if (isPending)
+                        {
+                            <a asp-controller="Equipment"
+                               asp-action="EditBooking"
+                               asp-route-id="@booking.BookingId"
+                               class="cg-btn cg-btn-outline">
+
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="m16 3 5 5-12 12-6 1 1-6L16 3Z" />
+                                    <path d="m13 6 5 5" />
+
+                                </svg>
+
+                                Edit
+
+                            </a>
+                        }
+
+                        @if (isPending || isApproved)
+                        {
+                            <form asp-controller="Equipment"
+                                  asp-action="CancelBooking"
+                                  asp-route-id="@booking.BookingId"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                                <button type="submit"
+                                        class="cg-btn cg-btn-danger">
+
+                                    <svg class="cg-icon"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         aria-hidden="true">
+
+                                        <path d="m6 6 12 12M18 6 6 18" />
+
+                                    </svg>
+
+                                    Cancel
+
+                                </button>
+
+                            </form>
+                        }
+
+                        @if (!isPending && !isApproved)
+                        {
+                            <span class="cg-booking-no-actions">
+                                No actions available
+                            </span>
+                        }
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+
+        <!-- No matching search results -->
+
+        <div id="bookingNoResults"
+             class="cg-empty-state"
+             hidden>
+
+            <svg class="cg-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 aria-hidden="true">
+
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 5 5" />
+
+            </svg>
+
+            <h3>No matching bookings</h3>
+
+            <p>
+                Try a different search or select another status.
+            </p>
+
+            <button type="button"
+                    id="clearBookingFilters"
+                    class="cg-btn cg-btn-outline">
+
+                Clear Filters
+
+            </button>
+
+        </div>
+    }
+
+</section>
+
+@section Scripts {
+    <script src="~/js/my-bookings.js"
+            asp-append-version="true"></script>
+}
