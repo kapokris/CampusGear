@@ -1,0 +1,311 @@
+﻿@model CampusGear.Web.ViewModels.EditBookingViewModel
+
+@{
+    ViewData["Title"] = "Edit Booking";
+}
+
+<div class="cg-page">
+
+    <div class="cg-page-header">
+
+        <div class="cg-heading-group">
+
+            <div class="cg-icon-box">
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M16 3v4M8 3v4M3 10h18" />
+                    <path d="m9 15 2 2 4-4" />
+                </svg>
+            </div>
+
+            <div>
+                <h1 class="cg-page-title">Edit Booking</h1>
+
+                <p class="cg-page-subtitle">
+                    Update the dates and duration of your existing booking.
+                </p>
+            </div>
+
+        </div>
+
+        <a asp-controller="Equipment"
+           asp-action="MyBookings"
+           class="cg-btn cg-btn-secondary">
+
+            <svg class="cg-icon"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m12 19-7-7 7-7M5 12h14" />
+            </svg>
+
+            Back to My Bookings
+        </a>
+
+    </div>
+
+    <div class="cg-booking-form-layout">
+
+        <section class="cg-card cg-booking-form-card">
+
+            <h2 class="cg-form-card-title">Booking details</h2>
+
+            <p class="cg-form-card-description">
+                Modify your booking details below and save your changes.
+            </p>
+
+            <div class="cg-selected-equipment">
+
+                <div class="cg-icon-box">
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M21 8l-9-5-9 5v8l9 5 9-5V8Z" />
+                        <path d="m3 8 9 5 9-5M12 13v8" />
+                    </svg>
+                </div>
+
+                <div class="cg-selected-equipment-content">
+
+                    <span class="cg-selected-equipment-label">
+                        Selected equipment
+                    </span>
+
+                    <h3 class="cg-selected-equipment-name">
+                        @Model.EquipmentName
+                    </h3>
+
+                    <p class="cg-booking-reference">
+                        Booking ID: #@Model.BookingId
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form asp-controller="Equipment"
+                  asp-action="EditBooking"
+                  method="post"
+                  id="bookingForm">
+
+                <input type="hidden" asp-for="BookingId" />
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All"
+                         class="alert alert-danger"
+                         role="alert">
+                    </div>
+                }
+
+                <div class="cg-form-field">
+
+                    <label asp-for="StartDate"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="StartDate"
+                           type="date"
+                           class="form-control"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           aria-describedby="startDateHelp" />
+
+                    <span id="startDateHelp" class="cg-field-help">
+                        Select the date you would like your booking to begin.
+                    </span>
+
+                    <span asp-validation-for="StartDate"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="cg-form-field">
+
+                    <label asp-for="Duration"
+                           class="form-label">
+                    </label>
+
+                    <select asp-for="Duration"
+                            class="form-select"
+                            aria-describedby="durationHelp">
+
+                        <option value="">Select duration</option>
+                        <option value="1">1 Week</option>
+                        <option value="2">2 Weeks</option>
+                        <option value="3">3 Weeks</option>
+                        <option value="4">4 Weeks</option>
+
+                    </select>
+
+                    <span id="durationHelp" class="cg-field-help">
+                        Equipment can be requested for one to four weeks.
+                    </span>
+
+                    <span asp-validation-for="Duration"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="cg-booking-form-actions">
+
+                    <button type="submit"
+                            class="cg-btn cg-btn-primary">
+
+                        <svg class="cg-icon"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                            <path d="M16 3v4M8 3v4M3 10h18" />
+                            <path d="m9 15 2 2 4-4" />
+                        </svg>
+
+                        Save Changes
+                    </button>
+
+                    <a asp-controller="Equipment"
+                       asp-action="MyBookings"
+                       class="cg-btn cg-btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <aside class="cg-card cg-booking-summary"
+               aria-labelledby="bookingSummaryTitle">
+
+            <div class="cg-booking-summary-header">
+
+                <div class="cg-icon-box">
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="5" y="4" width="14" height="17" rx="2" />
+                        <rect x="9" y="2" width="6" height="4" rx="1" />
+                        <path d="M9 11h6M9 15h6M9 18h4" />
+                    </svg>
+                </div>
+
+                <h2 id="bookingSummaryTitle"
+                    class="cg-form-card-title">
+                    Booking summary
+                </h2>
+
+            </div>
+
+            <div class="cg-booking-summary-row">
+
+                <span class="cg-booking-summary-label">
+                    Equipment
+                </span>
+
+                <span class="cg-booking-summary-value">
+                    @Model.EquipmentName
+                </span>
+
+            </div>
+
+            <div class="cg-booking-summary-row">
+
+                <span class="cg-booking-summary-label">
+                    Start date
+                </span>
+
+                <span id="summaryStartDate"
+                      class="cg-booking-summary-value">
+                    Not selected
+                </span>
+
+            </div>
+
+            <div class="cg-booking-summary-row">
+
+                <span class="cg-booking-summary-label">
+                    Duration
+                </span>
+
+                <span id="summaryDuration"
+                      class="cg-booking-summary-value">
+                    Not selected
+                </span>
+
+            </div>
+
+            <div class="cg-booking-return-date"
+                 aria-live="polite">
+
+                <span class="cg-booking-summary-label">
+                    Expected return date
+                </span>
+
+                <span id="summaryReturnDate"
+                      class="cg-booking-summary-value">
+                    Select your booking dates
+                </span>
+
+            </div>
+
+            <div class="cg-booking-note">
+
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 11v5M12 8h.01" />
+                </svg>
+
+                <p>
+                    Only pending bookings can be edited.
+                    Changes are subject to equipment availability.
+                    The expected return date is a preview until
+                    your changes are saved.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/booking-form.js"
+            asp-append-version="true"></script>
+}

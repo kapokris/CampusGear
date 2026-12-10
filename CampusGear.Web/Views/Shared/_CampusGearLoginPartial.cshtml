@@ -1,0 +1,122 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+<ul class="navbar-nav cg-account-nav">
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        string accountRole = User.IsInRole("Admin") ? "Admin" :
+        User.IsInRole("Staff") ? "Staff" :
+        User.IsInRole("Student") ? "Student" :
+        "Account";
+
+        <li class="nav-item dropdown">
+
+            <button class="nav-link dropdown-toggle cg-account-toggle"
+                    type="button"
+                    id="campusGearAccountMenu"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="10" />
+                    <circle cx="12" cy="9" r="3" />
+                    <path d="M5 19a7 7 0 0 1 14 0" />
+
+                </svg>
+
+                @accountRole
+
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end cg-account-menu"
+                aria-labelledby="campusGearAccountMenu">
+
+                <li class="cg-account-details">
+
+                    <div class="cg-account-role">
+                        @accountRole account
+                    </div>
+
+                    <div class="cg-account-email">
+                        @User.Identity?.Name
+                    </div>
+
+                </li>
+
+                <li><hr class="dropdown-divider" /></li>
+
+                @if (User.IsInRole("Student"))
+                {
+                    <li>
+                        <a class="dropdown-item"
+                           asp-area=""
+                           asp-controller="Equipment"
+                           asp-action="MyBookings">
+                            My Bookings
+                        </a>
+                    </li>
+                }
+
+                @if (User.IsInRole("Staff") || User.IsInRole("Admin"))
+                {
+                    <li>
+                        <a class="dropdown-item"
+                           asp-area=""
+                           asp-controller="Staff"
+                           asp-action="Index">
+                            Staff Dashboard
+                        </a>
+                    </li>
+                }
+
+                <li><hr class="dropdown-divider" /></li>
+
+                <li>
+
+                    <form asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="/"
+                          method="post">
+
+                        <button type="submit"
+                                class="dropdown-item cg-signout">
+                            Sign out
+                        </button>
+
+                    </form>
+
+                </li>
+
+            </ul>
+
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link"
+               asp-area="Identity"
+               asp-page="/Account/Login">
+                Login
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link cg-register-link"
+               asp-area="Identity"
+               asp-page="/Account/Register">
+                Register
+            </a>
+        </li>
+    }
+
+</ul>

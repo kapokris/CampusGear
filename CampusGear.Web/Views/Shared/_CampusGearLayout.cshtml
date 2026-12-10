@@ -1,0 +1,219 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    bool isEquipment = currentController == "Equipment";
+
+    bool isBookings = isEquipment &&
+        (currentAction == "MyBookings" ||
+         currentAction == "EditBooking");
+
+    bool isCatalogue = isEquipment && !isBookings;
+
+    bool isHome = currentController == "Home" &&
+        currentAction == "Index";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - CampusGear</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CampusGear.Web.styles.css" asp-append-version="true" />
+</head>
+
+<body class="cg-body">
+
+    <header>
+        <nav class="navbar navbar-expand-xl navbar-dark cg-navbar">
+
+            <div class="container-fluid cg-nav-container">
+
+                <a class="cg-brand me-3"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <svg class="cg-brand-icon"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M22 10L12 5 2 10l10 5 10-5Z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                        <path d="M22 10v6" />
+
+                    </svg>
+
+                    <span>Campus<span class="cg-brand-accent">Gear</span></span>
+
+                </a>
+
+                <span class="cg-brand-tagline">
+                    University Equipment Rental
+                </span>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#campusGearNavigation"
+                        aria-controls="campusGearNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="campusGearNavigation">
+
+                    <ul class="navbar-nav ms-auto me-xl-3">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link @(isHome ? "cg-nav-active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="m3 10 9-7 9 7" />
+                                    <path d="M5 9v12h14V9" />
+                                    <path d="M9 21v-8h6v8" />
+
+                                </svg>
+
+                                Home
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link @(isCatalogue ? "cg-nav-active" : "")"
+                               asp-area=""
+                               asp-controller="Equipment"
+                               asp-action="Index">
+
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <rect x="4" y="3" width="16" height="13" rx="2" />
+                                    <path d="m4 16-2 4h20l-2-4" />
+
+                                </svg>
+
+                                Equipment
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link @(isBookings ? "cg-nav-active" : "")"
+                               asp-area=""
+                               asp-controller="Equipment"
+                               asp-action="MyBookings">
+
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                                    <path d="M16 3v4M8 3v4M3 10h18" />
+
+                                </svg>
+
+                                My Bookings
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                    <partial name="_CampusGearLoginPartial" />
+
+                </div>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <div class="container-fluid cg-main-container">
+
+        <main role="main" class="pb-3">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <footer class="cg-footer">
+
+        <div class="container-fluid cg-main-container py-3">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+                <span>
+                    &copy; 2026 CampusGear. All rights reserved.
+                </span>
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Privacy">
+
+                    Privacy Policy
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

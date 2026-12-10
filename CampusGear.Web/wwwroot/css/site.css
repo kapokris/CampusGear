@@ -29,3 +29,1560 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+/* =========================================================
+   CampusGear Design System
+   ========================================================= */
+
+:root {
+    --cg-navy: #102c46;
+    --cg-navy-dark: #0b2035;
+    --cg-teal: #087f83;
+    --cg-teal-dark: #06676b;
+    --cg-teal-light: #ddf1f1;
+    --cg-gold: #ffc247;
+    --cg-background: #f3f7fa;
+    --cg-surface: #ffffff;
+    --cg-text: #102c46;
+    --cg-muted: #64748b;
+    --cg-border: #e2e8f0;
+    --cg-success: #15803d;
+    --cg-success-bg: #dcfce7;
+    --cg-warning: #92400e;
+    --cg-warning-bg: #fef3c7;
+    --cg-danger: #dc2626;
+    --cg-danger-bg: #fee2e2;
+    --cg-info: #1d4ed8;
+    --cg-info-bg: #dbeafe;
+    --cg-radius-sm: 8px;
+    --cg-radius-md: 12px;
+    --cg-radius-lg: 16px;
+    --cg-shadow-sm: 0 2px 6px rgba(16, 44, 70, 0.05);
+    --cg-shadow-md: 0 4px 16px rgba(16, 44, 70, 0.08);
+}
+
+/* Student page foundation */
+
+.cg-page {
+    color: var(--cg-text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    padding: 1.5rem 0 2.5rem;
+}
+
+.cg-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.cg-heading-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cg-page-title {
+    color: var(--cg-navy);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin: 0 0 0.25rem;
+}
+
+.cg-page-subtitle {
+    color: var(--cg-muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Reusable cards */
+
+.cg-card {
+    background: var(--cg-surface);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-lg);
+    box-shadow: var(--cg-shadow-sm);
+    padding: 1.5rem;
+}
+
+.cg-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    background: var(--cg-teal-light);
+    color: var(--cg-teal);
+    border-radius: var(--cg-radius-md);
+}
+
+.cg-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+.cg-icon-box .cg-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.cg-muted {
+    color: var(--cg-muted);
+}
+
+/* Reusable buttons */
+
+.cg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--cg-radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.cg-btn-primary {
+    background: var(--cg-navy);
+    color: #ffffff;
+    border-color: var(--cg-navy);
+}
+
+    .cg-btn-primary:hover {
+        background: var(--cg-navy-dark);
+        color: #ffffff;
+        border-color: var(--cg-navy-dark);
+    }
+
+.cg-btn-outline {
+    background: transparent;
+    color: var(--cg-teal);
+    border-color: var(--cg-teal);
+}
+
+    .cg-btn-outline:hover {
+        background: var(--cg-teal-light);
+        color: var(--cg-teal-dark);
+    }
+
+.cg-btn-danger {
+    background: transparent;
+    color: var(--cg-danger);
+    border-color: var(--cg-danger);
+}
+
+    .cg-btn-danger:hover {
+        background: var(--cg-danger-bg);
+        color: #b91c1c;
+    }
+
+.cg-btn-secondary {
+    background: var(--cg-surface);
+    color: var(--cg-muted);
+    border-color: var(--cg-border);
+}
+
+    .cg-btn-secondary:hover {
+        background: var(--cg-background);
+        color: var(--cg-navy);
+    }
+
+.cg-btn:focus-visible {
+    outline: 3px solid var(--cg-teal);
+    outline-offset: 3px;
+}
+
+.cg-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Booking status indicators */
+
+.cg-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cg-status-pending {
+    background: var(--cg-warning-bg);
+    color: var(--cg-warning);
+}
+
+.cg-status-approved,
+.cg-status-available {
+    background: var(--cg-success-bg);
+    color: var(--cg-success);
+}
+
+.cg-status-returned {
+    background: var(--cg-info-bg);
+    color: var(--cg-info);
+}
+
+.cg-status-rejected,
+.cg-status-unavailable {
+    background: var(--cg-danger-bg);
+    color: #b91c1c;
+}
+
+.cg-status-cancelled,
+.cg-status-neutral {
+    background: #e9eef3;
+    color: #475569;
+}
+
+/* Student form controls */
+
+.cg-page .form-control,
+.cg-page .form-select {
+    min-height: 44px;
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-sm);
+    color: var(--cg-text);
+    background-color: var(--cg-surface);
+}
+
+    .cg-page .form-control:focus,
+    .cg-page .form-select:focus {
+        border-color: var(--cg-teal);
+        box-shadow: 0 0 0 3px rgba(8, 127, 131, 0.12);
+    }
+
+.cg-page .form-label {
+    color: var(--cg-navy);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Feedback messages */
+
+.cg-page .alert {
+    border-radius: var(--cg-radius-md);
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.cg-page .alert-success {
+    background: var(--cg-success-bg);
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+.cg-page .alert-danger {
+    background: var(--cg-danger-bg);
+    color: #991b1b;
+    border-color: #fecaca;
+}
+
+/* Empty states */
+
+.cg-empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: var(--cg-surface);
+    border: 1px dashed #b8c9d8;
+    border-radius: var(--cg-radius-lg);
+}
+
+    .cg-empty-state .cg-icon {
+        width: 36px;
+        height: 36px;
+        color: var(--cg-teal);
+        margin-bottom: 1rem;
+    }
+
+    .cg-empty-state h3 {
+        color: var(--cg-navy);
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .cg-empty-state p {
+        color: var(--cg-muted);
+        font-size: 0.9rem;
+    }
+
+/* Responsive adjustments */
+
+@media (max-width: 575.98px) {
+    .cg-page {
+        padding-top: 1rem;
+    }
+
+    .cg-page-header {
+        align-items: flex-start;
+    }
+
+    .cg-card {
+        padding: 1rem;
+    }
+
+    .cg-icon-box {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-btn {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   CampusGear Navigation and Layout
+   ========================================================= */
+
+.cg-body {
+    background-color: var(--cg-background);
+    color: var(--cg-text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-bottom: 0;
+}
+
+.cg-body > .cg-main-container {
+        flex: 1;
+    }
+
+.cg-navbar {
+    background-color: var(--cg-navy);
+    border-bottom: 4px solid var(--cg-teal);
+    padding: 0.85rem 0;
+    box-shadow: 0 3px 12px rgba(16, 44, 70, 0.12);
+}
+
+.cg-nav-container {
+    max-width: 1600px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* CampusGear branding */
+
+.cg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .cg-brand:hover,
+    .cg-brand:focus {
+        color: #ffffff;
+    }
+
+.cg-brand-accent {
+    color: var(--cg-gold);
+}
+
+.cg-brand-icon {
+    width: 34px;
+    height: 34px;
+    color: var(--cg-gold);
+    flex-shrink: 0;
+}
+
+.cg-brand-tagline {
+    color: #c4d2df;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    padding-left: 1rem;
+    margin-right: 1.5rem;
+    white-space: nowrap;
+}
+
+/* Navigation links */
+
+.cg-navbar .navbar-nav {
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cg-navbar .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #e2e8f0 !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--cg-radius-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+    .cg-navbar .nav-link:hover {
+        color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .cg-navbar .nav-link.cg-nav-active {
+        color: var(--cg-navy) !important;
+        background-color: var(--cg-gold);
+    }
+
+        .cg-navbar .nav-link.cg-nav-active:hover {
+            background-color: #ffd16d;
+        }
+
+    .cg-navbar .nav-link:focus-visible,
+    .cg-brand:focus-visible {
+        outline: 2px solid var(--cg-gold);
+        outline-offset: 3px;
+    }
+
+    .cg-navbar .nav-link .cg-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+/* Authentication navigation */
+
+.cg-navbar .navbar-nav form {
+    margin: 0;
+}
+
+.cg-navbar .navbar-nav button.nav-link {
+    border: none;
+    text-decoration: none;
+}
+
+.cg-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+    .cg-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(255, 194, 71, 0.3);
+    }
+
+/* Main content and footer */
+
+.cg-main-container {
+    max-width: 1440px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.cg-footer {
+    background-color: var(--cg-surface);
+    color: var(--cg-muted);
+    border-top: 1px solid var(--cg-border);
+    font-size: 0.8rem;
+}
+
+    .cg-footer a {
+        color: var(--cg-teal);
+        text-decoration: none;
+    }
+
+        .cg-footer a:hover {
+            text-decoration: underline;
+        }
+
+/* Responsive navigation */
+
+@media (max-width: 1199.98px) {
+    .cg-brand-tagline {
+        display: none;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .cg-navbar .navbar-collapse {
+        padding-top: 1rem;
+    }
+
+    .cg-navbar .navbar-nav {
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    .cg-navbar .nav-link {
+        display: flex;
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cg-nav-container,
+    .cg-main-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .cg-brand {
+        font-size: 1.3rem;
+    }
+
+    .cg-brand-icon {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-navbar .nav-link {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   CampusGear Account Navigation
+   ========================================================= */
+
+.cg-navbar .cg-account-toggle {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.cg-account-menu {
+    min-width: 240px;
+    max-width: min(320px, 90vw);
+    padding: 0.5rem;
+    margin-top: 0.75rem !important;
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-md);
+    box-shadow: var(--cg-shadow-md);
+}
+
+.cg-account-details {
+    padding: 0.65rem 0.75rem;
+}
+
+.cg-account-role {
+    color: var(--cg-navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.cg-account-email {
+    color: var(--cg-muted);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.cg-account-menu .dropdown-item {
+    color: var(--cg-navy);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--cg-radius-sm);
+    white-space: normal;
+}
+
+    .cg-account-menu .dropdown-item:hover,
+    .cg-account-menu .dropdown-item:focus {
+        background-color: var(--cg-teal-light);
+        color: var(--cg-teal-dark);
+    }
+
+.cg-account-menu .cg-signout {
+    color: var(--cg-danger);
+}
+
+    .cg-account-menu .cg-signout:hover,
+    .cg-account-menu .cg-signout:focus {
+        background-color: var(--cg-danger-bg);
+        color: #b91c1c;
+    }
+
+.cg-navbar .nav-link.cg-register-link {
+    background-color: var(--cg-gold);
+    color: var(--cg-navy) !important;
+}
+
+    .cg-navbar .nav-link.cg-register-link:hover {
+        background-color: #ffd16d;
+    }
+
+@media (max-width: 1199.98px) {
+    .cg-account-nav {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .cg-account-menu {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================================
+   CampusGear My Bookings
+   ========================================================= */
+
+.cg-bookings-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cg-booking-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.cg-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.9rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--cg-radius-sm);
+    color: var(--cg-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+    .cg-filter-btn:hover {
+        background: var(--cg-teal-light);
+        color: var(--cg-teal-dark);
+    }
+
+    .cg-filter-btn.active {
+        background: var(--cg-navy);
+        color: #ffffff;
+    }
+
+    .cg-filter-btn:focus-visible {
+        outline: 3px solid var(--cg-teal);
+        outline-offset: 3px;
+    }
+
+.cg-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    padding: 0.1rem 0.35rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.cg-filter-btn.active .cg-filter-count {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+/* Booking search */
+
+.cg-booking-search {
+    position: relative;
+    width: 280px;
+    max-width: 100%;
+}
+
+    .cg-booking-search .cg-icon {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--cg-muted);
+        pointer-events: none;
+    }
+
+    .cg-booking-search .form-control {
+        padding-left: 2.65rem;
+    }
+
+/* Booking card layout */
+
+.cg-booking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cg-booking-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) minmax(100px, 0.6fr) minmax(110px, 0.7fr) minmax(170px, auto);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.4rem;
+    background: var(--cg-surface);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-lg);
+    box-shadow: var(--cg-shadow-sm);
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+    .cg-booking-card:hover {
+        border-color: #c5d5e1;
+        box-shadow: var(--cg-shadow-md);
+    }
+
+    .cg-booking-card[hidden] {
+        display: none !important;
+    }
+
+.cg-booking-equipment {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.cg-booking-name {
+    color: var(--cg-navy);
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 0.3rem;
+    overflow-wrap: anywhere;
+}
+
+.cg-booking-id {
+    color: var(--cg-muted);
+    font-size: 0.8rem;
+}
+
+.cg-booking-label {
+    display: block;
+    color: var(--cg-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+}
+
+.cg-booking-value {
+    color: var(--cg-navy);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.cg-booking-date {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+    .cg-booking-date .cg-icon {
+        width: 17px;
+        height: 17px;
+        color: var(--cg-teal);
+    }
+
+.cg-booking-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+    .cg-booking-actions form {
+        margin: 0;
+    }
+
+    .cg-booking-actions .cg-btn {
+        padding: 0.5rem 0.8rem;
+    }
+
+    .cg-booking-actions .cg-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+.cg-booking-no-actions {
+    color: var(--cg-muted);
+    font-size: 0.8rem;
+}
+
+/* Booking result summary */
+
+.cg-booking-results {
+    color: var(--cg-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive booking cards */
+
+@media (max-width: 1199.98px) {
+    .cg-booking-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .cg-booking-equipment {
+        grid-column: 1 / -1;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--cg-border);
+    }
+
+    .cg-booking-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cg-booking-card {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .cg-booking-search {
+        width: 100%;
+    }
+
+    .cg-booking-filters {
+        gap: 0.25rem;
+    }
+
+    .cg-filter-btn {
+        padding: 0.5rem 0.65rem;
+        font-size: 0.8rem;
+    }
+
+    .cg-booking-actions {
+        grid-column: 1 / -1;
+        padding-top: 1rem;
+        border-top: 1px solid var(--cg-border);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-booking-card,
+    .cg-filter-btn {
+        transition: none;
+    }
+}
+
+
+/* Ensure filtered booking content remains hidden */
+
+.cg-booking-list[hidden],
+.cg-empty-state[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 575.98px) {
+    .cg-booking-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* =========================================================
+   CampusGear Equipment Catalogue
+   ========================================================= */
+
+.cg-catalogue-filters {
+    margin-bottom: 1.75rem;
+}
+
+.cg-catalogue-filter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+    .cg-catalogue-filter-actions .cg-btn {
+        min-height: 44px;
+    }
+
+.cg-catalogue-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    color: var(--cg-muted);
+    font-size: 0.875rem;
+}
+
+/* Equipment grid */
+
+.cg-equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.cg-equipment-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--cg-surface);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-lg);
+    box-shadow: var(--cg-shadow-sm);
+    overflow: hidden;
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+    .cg-equipment-card:hover {
+        border-color: #c5d5e1;
+        box-shadow: var(--cg-shadow-md);
+    }
+
+/* Equipment illustration */
+
+.cg-equipment-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    padding: 2rem;
+    background: linear-gradient( 135deg, #e8f4f5, #dbe9f0 );
+    color: var(--cg-teal);
+}
+
+    .cg-equipment-visual .cg-icon {
+        width: 76px;
+        height: 76px;
+        stroke-width: 1.3;
+    }
+
+    .cg-equipment-visual .cg-status {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+
+/* Equipment card content */
+
+.cg-equipment-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.cg-equipment-category {
+    color: var(--cg-teal-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+}
+
+.cg-equipment-name {
+    color: var(--cg-navy);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.cg-equipment-description {
+    color: var(--cg-muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* Equipment metadata */
+
+.cg-equipment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 1rem 0;
+    margin-top: auto;
+    border-top: 1px solid var(--cg-border);
+}
+
+.cg-equipment-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+    .cg-equipment-detail .cg-icon {
+        width: 18px;
+        height: 18px;
+        color: var(--cg-teal);
+        margin-top: 0.15rem;
+    }
+
+.cg-equipment-detail-label {
+    display: block;
+    color: var(--cg-muted);
+    font-size: 0.75rem;
+    margin-bottom: 0.15rem;
+}
+
+.cg-equipment-detail-value {
+    display: block;
+    color: var(--cg-navy);
+    font-size: 0.875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Equipment booking actions */
+
+.cg-equipment-actions {
+    padding-top: 1rem;
+    border-top: 1px solid var(--cg-border);
+}
+
+    .cg-equipment-actions .cg-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+.cg-equipment-unavailable {
+    background: #e9eef3;
+    color: #64748b;
+    border-color: var(--cg-border);
+}
+
+/* Responsive equipment grid */
+
+@media (max-width: 1199.98px) {
+    .cg-equipment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cg-equipment-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .cg-equipment-visual {
+        min-height: 145px;
+    }
+
+    .cg-equipment-content {
+        padding: 1.25rem;
+    }
+
+    .cg-catalogue-filter-actions .cg-btn {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-equipment-card {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================================
+   CampusGear - Booking and Edit Booking Forms
+   ========================================================= */
+
+.cg-booking-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cg-booking-form-card {
+    padding: 2rem;
+}
+
+.cg-form-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cg-navy);
+    margin-bottom: 0.4rem;
+}
+
+.cg-form-card-description {
+    color: var(--cg-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.cg-selected-equipment {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+    background: var(--cg-background);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-md);
+}
+
+.cg-selected-equipment-content {
+    min-width: 0;
+}
+
+.cg-selected-equipment-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cg-teal);
+    margin-bottom: 0.3rem;
+}
+
+.cg-selected-equipment-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cg-navy);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.cg-booking-reference {
+    color: var(--cg-muted);
+    font-size: 0.85rem;
+    margin: 0.35rem 0 0;
+}
+
+.cg-form-field {
+    margin-bottom: 1.5rem;
+}
+
+.cg-field-help {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--cg-muted);
+    margin-top: 0.5rem;
+}
+
+.cg-form-field .field-validation-error {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.cg-form-field .input-validation-error {
+    border-color: var(--cg-danger);
+}
+
+.cg-booking-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--cg-border);
+}
+
+    .cg-booking-form-actions .cg-btn-primary {
+        flex: 1;
+    }
+
+.cg-booking-summary {
+    padding: 1.5rem;
+}
+
+.cg-booking-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--cg-border);
+}
+
+    .cg-booking-summary-header .cg-form-card-title {
+        margin: 0;
+    }
+
+.cg-booking-summary-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--cg-border);
+}
+
+.cg-booking-summary-label {
+    font-size: 0.85rem;
+    color: var(--cg-muted);
+}
+
+.cg-booking-summary-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cg-navy);
+    overflow-wrap: anywhere;
+}
+
+.cg-booking-return-date {
+    background: var(--cg-teal-light);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-md);
+    padding: 1rem;
+    margin-top: 1.25rem;
+}
+
+    .cg-booking-return-date .cg-booking-summary-label {
+        display: block;
+        color: var(--cg-teal-dark);
+        margin-bottom: 0.35rem;
+    }
+
+    .cg-booking-return-date .cg-booking-summary-value {
+        font-size: 1.1rem;
+        color: var(--cg-teal-dark);
+    }
+
+.cg-booking-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+    color: var(--cg-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+    .cg-booking-note .cg-icon {
+        flex-shrink: 0;
+        color: var(--cg-teal);
+        margin-top: 0.15rem;
+    }
+
+    .cg-booking-note p {
+        margin: 0;
+    }
+
+@media (max-width: 991.98px) {
+    .cg-booking-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 700px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cg-booking-form-card,
+    .cg-booking-summary {
+        padding: 1.25rem;
+    }
+
+    .cg-booking-form-actions {
+        flex-direction: column;
+    }
+
+        .cg-booking-form-actions .cg-btn {
+            width: 100%;
+        }
+
+    .cg-selected-equipment {
+        padding: 1rem;
+    }
+}
+
+
+
+/* =========================================================
+   CampusGear - Home Page
+   ========================================================= */
+
+.cg-home {
+    padding: 1.5rem 0 3rem;
+}
+
+.cg-home-hero {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    background: linear-gradient( 120deg, var(--cg-navy-dark), var(--cg-navy), #174b5b );
+    border-radius: var(--cg-radius-lg);
+    color: #fff;
+}
+
+.cg-home-eyebrow {
+    display: inline-block;
+    color: var(--cg-gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.25rem;
+}
+
+.cg-home-hero-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+.cg-home-hero-description {
+    max-width: 560px;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.cg-home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+    .cg-home-hero-actions .cg-btn {
+        min-height: 48px;
+        padding: 0.8rem 1.25rem;
+    }
+
+.cg-btn-gold {
+    background: var(--cg-gold);
+    border: 1px solid var(--cg-gold);
+    color: var(--cg-navy-dark);
+}
+
+    .cg-btn-gold:hover {
+        background: #ffd16e;
+        border-color: #ffd16e;
+        color: var(--cg-navy-dark);
+    }
+
+.cg-btn-hero-outline {
+    background: transparent;
+    border: 1px solid #94a3b8;
+    color: #fff;
+}
+
+    .cg-btn-hero-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #fff;
+        color: #fff;
+    }
+
+.cg-home-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .cg-home-illustration svg {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+    }
+
+.cg-home-section {
+    margin-top: 3rem;
+}
+
+.cg-home-section-header {
+    margin-bottom: 1.5rem;
+}
+
+.cg-home-section-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 750;
+    color: var(--cg-navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.cg-home-section-description {
+    color: var(--cg-muted);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.cg-home-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.cg-home-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    color: var(--cg-text);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+    .cg-home-category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--cg-shadow-md);
+        border-color: var(--cg-teal);
+        color: var(--cg-text);
+    }
+
+    .cg-home-category-card:focus-visible {
+        outline: 3px solid var(--cg-teal);
+        outline-offset: 3px;
+    }
+
+.cg-home-category-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cg-navy);
+    margin: 0.25rem 0 0;
+}
+
+.cg-home-category-description {
+    color: var(--cg-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.cg-home-category-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cg-teal);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: auto;
+}
+
+.cg-home-steps {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+    .cg-home-steps .cg-home-section-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+.cg-home-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.cg-home-step {
+    text-align: center;
+}
+
+.cg-home-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--cg-teal-light);
+    color: var(--cg-teal-dark);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.cg-home-step-title {
+    color: var(--cg-navy);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.cg-home-step-description {
+    color: var(--cg-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+    .cg-home-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cg-home-illustration svg {
+        max-width: 300px;
+    }
+
+    .cg-home-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cg-home-hero {
+        padding: 1.75rem;
+    }
+
+    .cg-home-hero-actions {
+        flex-direction: column;
+    }
+
+        .cg-home-hero-actions .cg-btn {
+            width: 100%;
+        }
+
+    .cg-home-category-grid,
+    .cg-home-steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cg-home-section {
+        margin-top: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-home-category-card {
+        transition: none;
+    }
+
+        .cg-home-category-card:hover {
+            transform: none;
+        }
+}

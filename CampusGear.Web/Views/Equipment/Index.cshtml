@@ -1,130 +1,487 @@
 ﻿@model List<CampusGear.Web.Models.EquipmentDto>
+
 @{
-    ViewData["Title"] = "Equipment";
+    ViewData["Title"] = "Equipment Catalogue";
 }
 
-<h2>Campus Equipment</h2>
-<hr />
+<div class="cg-page">
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success" role="alert">
-        @TempData["SuccessMessage"]
-    </div>
-}
+    <!-- Page heading -->
+    <div class="cg-page-header">
 
-@if (ViewBag.ErrorMessage != null)
-{
-    <div class="alert alert-danger" role="alert">
-        @ViewBag.ErrorMessage
-    </div>
-}
+        <div class="cg-heading-group">
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger" role="alert">
-        @TempData["ErrorMessage"]
-    </div>
-}
+            <div class="cg-icon-box">
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
 
+                    <rect x="4" y="3" width="16" height="13" rx="2" />
+                    <path d="m4 16-2 4h20l-2-4" />
 
-<form asp-controller="Equipment" asp-action="Index" method="get" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <label for="search" class="form-label">
-            Search Equipment
-        </label>
-        <input type="text"
-               id="search"
-               name="search"
-               value="@ViewBag.Search"
-               class="form-control"
-               placeholder="Enter equipment name"
-            />
-    </div>
+                </svg>
+            </div>
 
-    <div class="col-md-3">
-        <label for="categoryId" class="form-label">
-            Category ID
-        </label>
-        <input type="number"
-               id="categoryId"
-               name="categoryId"
-               value="@ViewBag.CategoryId"
-               class="form-control"
-               min="1"
-               placeholder="All categories"
-            />
-    </div>
+            <div>
+                <h1 class="cg-page-title">Equipment Catalogue</h1>
 
-    <div class="col-md-3">
-        <label for="available" class="form-label">
-            Availability
-        </label>
-        <select id="available" name="available" class="form-select">
-            <option value="">All Equipment</option>
-            <option value="true" selected="@(ViewBag.Available == true)">Available</option>
-            <option value="false" selected="@(ViewBag.Available == false)">Unavailable</option>
-        </select>
+                <p class="cg-page-subtitle">
+                    Find and reserve equipment for your academic needs.
+                </p>
+            </div>
+
+        </div>
+
+        @if (User.IsInRole("Student"))
+        {
+            <a asp-controller="Equipment"
+               asp-action="MyBookings"
+               class="cg-btn cg-btn-primary">
+
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                    <path d="M16 3v4M8 3v4M3 10h18" />
+
+                </svg>
+
+                My Bookings
+
+            </a>
+        }
+
     </div>
 
-    <div class="col-md-2 d-flex align-items-end">
-        <button type="submit" class="btn btn-primary">
-            Search
-        </button>
-    </div>
-</form>
+    <!-- Feedback messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
 
-@if (Model.Count == 0 && ViewBag.ErrorMessage == null)
-{
-    <div class="alert alert-info" role="alert">
-        No equipment matches your search criteria.
-    </div>
-}
-else if (Model.Count > 0)
-{
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Equipment Name</th>
-                <th>Category</th>
-                <th>Description</th>
-                <th>Location</th>
-                <th>Condition</th>
-                <th>Availability</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.EquipmentName</td>
-                    <td>@item.CategoryName</td>
-                    <td>@item.Description</td>
-                    <td>@item.Location</td>
-                    <td>@item.Condition</td>
-                    <td>
-                        @if (item.IsAvailable)
-                        {
-                            <span class="badge bg-success">Available</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-danger">Unavailable</span>
-                        }
-                    </td>
-                    <td>
-                        @if (item.IsAvailable)
-                        {
-                            <a asp-controller="Equipment" asp-action="Book" asp-route-id="@item.EquipmentId" class="btn btn-primary btn-sm">Book</a>
-                        }
-                        else
-                        {
-                            <span class="text-muted">Unavailable</span>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @ViewBag.ErrorMessage
+        </div>
+
+        <a asp-controller="Equipment"
+           asp-action="Index"
+           asp-route-search="@ViewBag.Search"
+           asp-route-categoryId="@ViewBag.CategoryId"
+           asp-route-available="@ViewBag.Available"
+           class="cg-btn cg-btn-outline">
+
+            Try Again
+
+        </a>
+    }
+    else
+    {
+        <!-- Catalogue filters -->
+        <div class="cg-card cg-catalogue-filters">
+
+            <form asp-controller="Equipment"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <label for="search" class="form-label">
+                            Search Equipment
+                        </label>
+
+                        <input type="search"
+                               id="search"
+                               name="search"
+                               value="@ViewBag.Search"
+                               class="form-control"
+                               placeholder="Search equipment by name..." />
+
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <label for="categoryId" class="form-label">
+                            Category
+                        </label>
+
+                        <select id="categoryId"
+                                name="categoryId"
+                                asp-items="ViewBag.Categories"
+                                class="form-select">
+
+                            <option value="">All categories</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-2 col-md-6">
+
+                        <label for="available" class="form-label">
+                            Availability
+                        </label>
+
+                        <select id="available"
+                                name="available"
+                                class="form-select">
+
+                            <option value="">All equipment</option>
+
+                            <option value="true"
+                                    selected="@(ViewBag.Available == true)">
+                                Available
+                            </option>
+
+                            <option value="false"
+                                    selected="@(ViewBag.Available == false)">
+                                Unavailable
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="cg-catalogue-filter-actions">
+
+                            <button type="submit"
+                                    class="cg-btn cg-btn-primary">
+
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m20 20-4-4" />
+
+                                </svg>
+
+                                Search
+
+                            </button>
+
+                            <a asp-controller="Equipment"
+                               asp-action="Index"
+                               class="cg-btn cg-btn-secondary">
+
+                                Reset
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Results summary -->
+        <div class="cg-catalogue-results">
+
+            <span>
+                Showing <strong>@Model.Count</strong>
+                @(Model.Count == 1 ? "equipment item" : "equipment items")
+            </span>
+
+            <span>
+                @Model.Count(e => e.IsAvailable) available
+            </span>
+
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <!-- Empty state -->
+            <div class="cg-empty-state">
+
+                <svg class="cg-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-4-4" />
+
+                </svg>
+
+                <h3>No equipment found</h3>
+
+                <p>
+                    Try adjusting your search or clearing your filters.
+                </p>
+
+                <a asp-controller="Equipment"
+                   asp-action="Index"
+                   class="cg-btn cg-btn-outline">
+
+                    Clear Filters
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <!-- Equipment cards -->
+            <div class="cg-equipment-grid">
+
+                @foreach (var item in Model)
+                {
+                    string category =
+                    item.CategoryName?.ToLowerInvariant() ?? "";
+
+                    <article class="cg-equipment-card">
+
+                        <!-- Category illustration -->
+                        <div class="cg-equipment-visual">
+
+                            @if (item.IsAvailable)
+                            {
+                                <span class="cg-status cg-status-available">
+                                    Available
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="cg-status cg-status-unavailable">
+                                    Unavailable
+                                </span>
+                            }
+
+                            @if (category.Contains("laptop") ||
+                           category.Contains("computer"))
+                            {
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <rect x="4" y="3" width="16" height="13" rx="2" />
+                                    <path d="m4 16-2 4h20l-2-4" />
+                                    <path d="M10 18h4" />
+
+                                </svg>
+                            }
+                            else if (category.Contains("camera"))
+                            {
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" />
+                                    <circle cx="12" cy="13" r="4" />
+
+                                </svg>
+                            }
+                            else if (category.Contains("projector"))
+                            {
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <rect x="2" y="6" width="20" height="12" rx="3" />
+                                    <circle cx="16" cy="12" r="3" />
+                                    <path d="M6 10h3M6 14h3M5 18v2M19 18v2" />
+
+                                </svg>
+                            }
+                            else
+                            {
+                                <svg class="cg-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
+
+                                    <path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z" />
+                                    <path d="m3 8 9 5 9-5M12 13v8" />
+                                    <path d="m7.5 5.5 9 5" />
+
+                                </svg>
+                            }
+
+                        </div>
+
+                        <!-- Equipment information -->
+                        <div class="cg-equipment-content">
+
+                            <div class="cg-equipment-category">
+                                @item.CategoryName
+                            </div>
+
+                            <h2 class="cg-equipment-name">
+                                @item.EquipmentName
+                            </h2>
+
+                            <p class="cg-equipment-description">
+                                @item.Description
+                            </p>
+
+                            <div class="cg-equipment-details">
+
+                                <!-- Location -->
+                                <div class="cg-equipment-detail">
+
+                                    <svg class="cg-icon"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         aria-hidden="true">
+
+                                        <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
+                                        <circle cx="12" cy="10" r="2.5" />
+
+                                    </svg>
+
+                                    <div>
+
+                                        <span class="cg-equipment-detail-label">
+                                            Location
+                                        </span>
+
+                                        <span class="cg-equipment-detail-value">
+                                            @item.Location
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Condition -->
+                                <div class="cg-equipment-detail">
+
+                                    <svg class="cg-icon"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         aria-hidden="true">
+
+                                        <path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z" />
+                                        <path d="m9 12 2 2 4-4" />
+
+                                    </svg>
+
+                                    <div>
+
+                                        <span class="cg-equipment-detail-label">
+                                            Condition
+                                        </span>
+
+                                        <span class="cg-equipment-detail-value">
+                                            @item.Condition
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Booking action -->
+                            <div class="cg-equipment-actions">
+
+                                @if (item.IsAvailable)
+                                {
+                                    <a asp-controller="Equipment"
+                                       asp-action="Book"
+                                       asp-route-id="@item.EquipmentId"
+                                       class="cg-btn cg-btn-primary">
+
+                                        <svg class="cg-icon"
+                                             viewBox="0 0 24 24"
+                                             fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="1.8"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round"
+                                             aria-hidden="true">
+
+                                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                                            <path d="M16 3v4M8 3v4M3 10h18" />
+                                            <path d="M12 13v5M9.5 15.5h5" />
+
+                                        </svg>
+
+                                        Book Equipment
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="cg-btn cg-equipment-unavailable"
+                                            disabled>
+
+                                        Currently Unavailable
+
+                                    </button>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+    }
+
+</div>
