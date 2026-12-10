@@ -1,37 +1,99 @@
-@model List<CampusGear.Web.Models.StaffBookingDto>
+@model CampusGear.Web.ViewModels.StaffDashboardViewModel
 
 @{
     ViewData["Title"] = "Staff Dashboard";
 }
 
-<h2>Pending Bookings</h2>
+<h2>Staff Dashboard</h2>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Booking Id</th>
-            <th>User Id</th>
-            <th>Equipment Id</th>
-            <th>Duration (weeks)</th>
-            <th>Status</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<h4>Pending Bookings</h4>
+
+@if (Model.PendingBookings.Count == 0)
+{
+    <p>No pending bookings.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
             <tr>
-                <td>@item.BookingId</td>
-                <td>@item.UserId</td>
-                <td>@item.EquipmentId</td>
-                <td>@item.Duration</td>
-                <td>@item.Status</td>
-                <td>
-                    <form asp-action="Approve" asp-route-id="@item.BookingId" method="post">
-                        <button type="submit" class="btn btn-success">Approve</button>
-                    </form>
-                </td>
+                <th>Booking Id</th>
+                <th>Equipment</th>
+                <th>User Id</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th></th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.PendingBookings)
+            {
+                <tr>
+                    <td>@item.BookingId</td>
+                    <td>@item.EquipmentName</td>
+                    <td>@item.UserId</td>
+                    <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Status</td>
+                    <td>
+                        <form asp-action="Approve" asp-route-id="@item.BookingId" method="post">
+                            <button type="submit" class="btn btn-success">Approve</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h4>Approved Bookings (waiting for return)</h4>
+
+@if (Model.ApprovedBookings.Count == 0)
+{
+    <p>No approved bookings.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Booking Id</th>
+                <th>Equipment</th>
+                <th>User Id</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ApprovedBookings)
+            {
+                <tr>
+                    <td>@item.BookingId</td>
+                    <td>@item.EquipmentName</td>
+                    <td>@item.UserId</td>
+                    <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Status</td>
+                    <td>
+                        <form asp-action="MarkReturned" asp-route-id="@item.BookingId" method="post">
+                            <button type="submit" class="btn btn-primary">Mark as Returned</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
