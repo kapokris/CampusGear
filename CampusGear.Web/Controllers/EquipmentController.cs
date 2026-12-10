@@ -110,7 +110,8 @@ namespace CampusGear.Web.Controllers
             var model = new BookingViewModel
             {
                 EquipmentId = equipment.EquipmentId,
-                EquipmentName = equipment.EquipmentName
+                EquipmentName = equipment.EquipmentName,
+                StartDate = DateTime.Today
             };
 
             return View(model);
@@ -126,7 +127,14 @@ namespace CampusGear.Web.Controllers
                 ModelState.AddModelError("EquipmentId", "Invalid equipment selection.");
             }
 
-            if (!ModelState.IsValid || !model.Duration.HasValue)
+            if (model.StartDate.HasValue && model.StartDate.Value.Date < DateTime.Today)
+            {
+                ModelState.AddModelError(
+                    nameof(model.StartDate),
+                    "Start date cannot be in the past.");
+            }
+
+            if (!ModelState.IsValid || !model.Duration.HasValue || !model.StartDate.HasValue)
             {
                 await LoadEquipmentName(model);
                 return View(model);
@@ -135,6 +143,7 @@ namespace CampusGear.Web.Controllers
             var booking = new BookingRequestDto
             {
                 EquipmentId = model.EquipmentId,
+                StartDate = model.StartDate.Value.Date,
                 Duration = model.Duration.Value,
             };
 

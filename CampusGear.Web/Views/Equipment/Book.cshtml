@@ -21,6 +21,18 @@
     }
 
     <div class="mb-3">
+        <label asp-for="StartDate" class="form-label"></label>
+
+        <input asp-for="StartDate"
+               type="date"
+               class="form-control"
+               min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+        <span asp-validation-for="StartDate"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
         <label asp-for="Duration" class="form-label"></label>
 
         <select asp-for="Duration" class="form-select">
