@@ -281,6 +281,98 @@ namespace CampusGear.Web.Controllers
             return View(bookings);
         }
 
+        // POST (/Equipment/CancelBooking/id)
+        [Authorize(Roles = "Student")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CancelBooking(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest();
+            }
+
+            try
+            {
+                var student = await GetCurrentStudentAsync();
+
+                if (student == null)
+                {
+                    TempData["ErrorMessage"] =
+                        "Your login account is not linked to a student record. Please contact an administrator.";
+
+                    return RedirectToAction(nameof(MyBookings));
+                }
+
+                // Retrieve the booking before attempting cancellation.
+                using var bookingResponse = await _client.GetAsync($"api/Bookings/{id}");
+
+                if (bookingResponse.StatusCode == System.Net.HttpStatusCode.NotFound)
+                {
+                    return NotFound();
+                }
+
+                bookingResponse.EnsureSuccessStatusCode();
+
+                var booking = await bookingResponse.Content.ReadFromJsonAsync<BookingDto>();
+
+                if (booking == null)
+                {
+                    return NotFound();
+                }
+
+                // Prevent students from cancelling another student's booking.
+                if (booking.UserId != student.UserId)
+                {
+                    return Forbid();
+                }
+
+                bool isPending = string.Equals(booking.Status, "Pending", StringComparison.OrdinalIgnoreCase);
+
+                bool isApproved = string.Equals(booking.Status, "Approved", StringComparison.OrdinalIgnoreCase);
+
+                if (!isPending && !isApproved)
+                {
+                    TempData["ErrorMessage"] =
+                        "Only pending or approved bookings can be cancelled.";
+
+                    return RedirectToAction(nameof(MyBookings));
+                }
+
+                // Submit the cancellation request to the API.
+                using var response = await _client.PutAsync($"api/Bookings/{id}/cancel", null);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    TempData["SuccessMessage"] =
+                        "Your booking was cancelled successfully.";
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = await GetApiErrorMessage(
+                        response,
+                        "Unable to cancel your booking. Please try again.");
+                }
+            }
+            catch (HttpRequestException)
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to connect to the booking service. Please try again later.";
+            }
+            catch (TaskCanceledException)
+            {
+                TempData["ErrorMessage"] =
+                    "The cancellation request timed out. Please check your booking status before trying again.";
+            }
+            catch (JsonException)
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to process your booking information.";
+            }
+
+            return RedirectToAction(nameof(MyBookings));
+        }
+
         // Helper to establish the connection between the ASP.NET Core Identity and API
         private async Task<UserDto?> GetCurrentStudentAsync()
         {
