@@ -2,16 +2,20 @@
 using Microsoft.AspNetCore.Mvc;
 using CampusGear.Web.ViewModels;
 using System.Text.Json;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 
 namespace CampusGear.Web.Controllers
 {
     public class EquipmentController : Controller
-    {   
+    {
         private readonly HttpClient _client;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public EquipmentController(IHttpClientFactory factory)
+        public EquipmentController(IHttpClientFactory factory, UserManager<IdentityUser> userManager)
         {
             _client = factory.CreateClient("CampusGearApi");
+            _userManager = userManager;
         }
 
         // GET (/Equipment)
@@ -69,6 +73,7 @@ namespace CampusGear.Web.Controllers
         }
 
         // GET (/Equipment/Book/id)
+        [Authorize(Roles = "Student")]
         public async Task<IActionResult> Book(int id)
         {
             if (id <= 0)
@@ -118,6 +123,7 @@ namespace CampusGear.Web.Controllers
         }
 
         // POST (/Equipment/Book
+        [Authorize(Roles = "Student")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Book(BookingViewModel model)
@@ -140,11 +146,57 @@ namespace CampusGear.Web.Controllers
                 return View(model);
             }
 
+            // Resolve the authenticated student's API account.
+            UserDto? student;
+
+            try
+            {
+                student = await GetCurrentStudentAsync();
+            }
+            catch (HttpRequestException)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Unable to verify your student account. Please try again later.");
+
+                await LoadEquipmentName(model);
+                return View(model);
+            }
+            catch (TaskCanceledException)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Student account verification timed out. Please try again.");
+
+                await LoadEquipmentName(model);
+                return View(model);
+            }
+            catch (JsonException)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Unable to process your student account information.");
+
+                await LoadEquipmentName(model);
+                return View(model);
+            }
+
+            if (student == null)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Your login account is not linked to a student record. Please contact an administrator.");
+
+                await LoadEquipmentName(model);
+                return View(model);
+            }
+
             var booking = new BookingRequestDto
             {
                 EquipmentId = model.EquipmentId,
+                UserId = student.UserId,
                 StartDate = model.StartDate.Value.Date,
-                Duration = model.Duration.Value,
+                Duration = model.Duration.Value
             };
 
             HttpResponseMessage response;
@@ -184,28 +236,86 @@ namespace CampusGear.Web.Controllers
         }
 
         // GET (/Equipment/MyBookings
+        [Authorize(Roles = "Student")]
         public async Task<IActionResult> MyBookings()
         {
-            List<BookingDto> bookings;
+            var bookings = new List<BookingDto>();
 
             try
             {
-                bookings = await _client.GetFromJsonAsync<List<BookingDto>>("api/Bookings/mine") ?? new List<BookingDto>();
+                var student = await GetCurrentStudentAsync();
+
+                if (student == null)
+                {
+                    ViewBag.ErrorMessage =
+                        "Your login account is not linked to a student record. Please contact an administrator.";
+
+                    return View(bookings);
+                }
+
+                bookings = await _client.GetFromJsonAsync<List<BookingDto>>(
+                    $"api/Bookings?userId={student.UserId}")
+                    ?? new List<BookingDto>();
+
+                // Only display bookings belonging to the authenticated student.
+                bookings = bookings
+                    .Where(b => b.UserId == student.UserId)
+                    .ToList();
             }
             catch (HttpRequestException)
             {
-                ViewBag.ErrorMessage = "Unable to load your bookings. Please try again later.";
-
-                bookings = new List<BookingDto>();
+                ViewBag.ErrorMessage =
+                    "Unable to load your bookings. Please try again later.";
             }
             catch (TaskCanceledException)
             {
-                ViewBag.ErrorMessage = "The booking request timed out. Please try again.";
-
-                bookings = new List<BookingDto>();
+                ViewBag.ErrorMessage =
+                    "The booking request timed out. Please try again.";
+            }
+            catch (JsonException)
+            {
+                ViewBag.ErrorMessage =
+                    "Unable to process your booking information.";
             }
 
             return View(bookings);
+        }
+
+        // Helper to establish the connection between the ASP.NET Core Identity and API
+        private async Task<UserDto?> GetCurrentStudentAsync()
+        {
+            if (User.Identity?.IsAuthenticated != true || !User.IsInRole("Student"))
+            {
+                return null;
+            }
+
+            var identityUser = await _userManager.GetUserAsync(User);
+
+            if (string.IsNullOrWhiteSpace(identityUser?.Email))
+            {
+                return null;
+            }
+
+            string email = Uri.EscapeDataString(identityUser.Email);
+
+            using var response = await _client.GetAsync(
+                $"api/users?email={email}");
+
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+            {
+                return null;
+            }
+
+            response.EnsureSuccessStatusCode();
+
+            var student = await response.Content.ReadFromJsonAsync<UserDto>();
+
+            if (student == null || student.UserId <= 0)
+            {
+                return null;
+            }
+
+            return student;
         }
 
         private async Task<string> GetApiErrorMessage(HttpResponseMessage response, string fallbackMessage)
