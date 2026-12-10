@@ -349,3 +349,294 @@ body {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   CampusGear Navigation and Layout
+   ========================================================= */
+
+.cg-body {
+    background-color: var(--cg-background);
+    color: var(--cg-text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-bottom: 0;
+}
+
+.cg-body > .cg-main-container {
+        flex: 1;
+    }
+
+.cg-navbar {
+    background-color: var(--cg-navy);
+    border-bottom: 4px solid var(--cg-teal);
+    padding: 0.85rem 0;
+    box-shadow: 0 3px 12px rgba(16, 44, 70, 0.12);
+}
+
+.cg-nav-container {
+    max-width: 1600px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* CampusGear branding */
+
+.cg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .cg-brand:hover,
+    .cg-brand:focus {
+        color: #ffffff;
+    }
+
+.cg-brand-accent {
+    color: var(--cg-gold);
+}
+
+.cg-brand-icon {
+    width: 34px;
+    height: 34px;
+    color: var(--cg-gold);
+    flex-shrink: 0;
+}
+
+.cg-brand-tagline {
+    color: #c4d2df;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    padding-left: 1rem;
+    margin-right: 1.5rem;
+    white-space: nowrap;
+}
+
+/* Navigation links */
+
+.cg-navbar .navbar-nav {
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.cg-navbar .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #e2e8f0 !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--cg-radius-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+    .cg-navbar .nav-link:hover {
+        color: #ffffff !important;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .cg-navbar .nav-link.cg-nav-active {
+        color: var(--cg-navy) !important;
+        background-color: var(--cg-gold);
+    }
+
+        .cg-navbar .nav-link.cg-nav-active:hover {
+            background-color: #ffd16d;
+        }
+
+    .cg-navbar .nav-link:focus-visible,
+    .cg-brand:focus-visible {
+        outline: 2px solid var(--cg-gold);
+        outline-offset: 3px;
+    }
+
+    .cg-navbar .nav-link .cg-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+/* Authentication navigation */
+
+.cg-navbar .navbar-nav form {
+    margin: 0;
+}
+
+.cg-navbar .navbar-nav button.nav-link {
+    border: none;
+    text-decoration: none;
+}
+
+.cg-navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+    .cg-navbar .navbar-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(255, 194, 71, 0.3);
+    }
+
+/* Main content and footer */
+
+.cg-main-container {
+    max-width: 1440px;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.cg-footer {
+    background-color: var(--cg-surface);
+    color: var(--cg-muted);
+    border-top: 1px solid var(--cg-border);
+    font-size: 0.8rem;
+}
+
+    .cg-footer a {
+        color: var(--cg-teal);
+        text-decoration: none;
+    }
+
+        .cg-footer a:hover {
+            text-decoration: underline;
+        }
+
+/* Responsive navigation */
+
+@media (max-width: 1199.98px) {
+    .cg-brand-tagline {
+        display: none;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .cg-navbar .navbar-collapse {
+        padding-top: 1rem;
+    }
+
+    .cg-navbar .navbar-nav {
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    .cg-navbar .nav-link {
+        display: flex;
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cg-nav-container,
+    .cg-main-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .cg-brand {
+        font-size: 1.3rem;
+    }
+
+    .cg-brand-icon {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-navbar .nav-link {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   CampusGear Account Navigation
+   ========================================================= */
+
+.cg-navbar .cg-account-toggle {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.cg-account-menu {
+    min-width: 240px;
+    max-width: min(320px, 90vw);
+    padding: 0.5rem;
+    margin-top: 0.75rem !important;
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-md);
+    box-shadow: var(--cg-shadow-md);
+}
+
+.cg-account-details {
+    padding: 0.65rem 0.75rem;
+}
+
+.cg-account-role {
+    color: var(--cg-navy);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.cg-account-email {
+    color: var(--cg-muted);
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+.cg-account-menu .dropdown-item {
+    color: var(--cg-navy);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--cg-radius-sm);
+    white-space: normal;
+}
+
+    .cg-account-menu .dropdown-item:hover,
+    .cg-account-menu .dropdown-item:focus {
+        background-color: var(--cg-teal-light);
+        color: var(--cg-teal-dark);
+    }
+
+.cg-account-menu .cg-signout {
+    color: var(--cg-danger);
+}
+
+    .cg-account-menu .cg-signout:hover,
+    .cg-account-menu .cg-signout:focus {
+        background-color: var(--cg-danger-bg);
+        color: #b91c1c;
+    }
+
+.cg-navbar .nav-link.cg-register-link {
+    background-color: var(--cg-gold);
+    color: var(--cg-navy) !important;
+}
+
+    .cg-navbar .nav-link.cg-register-link:hover {
+        background-color: #ffd16d;
+    }
+
+@media (max-width: 1199.98px) {
+    .cg-account-nav {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .cg-account-menu {
+        max-width: 100%;
+    }
+}
