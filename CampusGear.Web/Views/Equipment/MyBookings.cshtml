@@ -7,6 +7,20 @@
 <h2>My Bookings</h2>
 <hr />
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
 @if (ViewBag.ErrorMessage != null)
 {
     <div class="alert alert-danger" role="alert">
@@ -20,43 +34,109 @@
 }
 else if (Model.Count > 0)
 {
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Booking ID</th>
-                <th>Equipment</th>
-                <th>Duration (Weeks)</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach (var booking in Model)
-            {
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
                 <tr>
-                    <td>@booking.BookingId</td>
-                    <td>@booking.EquipmentName</td>
-                    <td>@booking.Duration</td>
-                    <td>
-                        @if (booking.Status.Equals("Approved", StringComparison.OrdinalIgnoreCase))
-                        {
-                            <span class="badge bg-success">@booking.Status</span>
-                        }
-                        else if (booking.Status.Equals("Pending", StringComparison.OrdinalIgnoreCase))
-                        {
-                            <span class="badge bg-warning text-dark">@booking.Status</span>
-                        }
-                        else if (booking.Status.Equals("Rejected", StringComparison.OrdinalIgnoreCase))
-                        {
-                            <span class="badge bg-danger">@booking.Status</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">@booking.Status</span>
-                        }
-                    </td>
+                    <th>Booking ID</th>
+                    <th>Equipment</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Duration (Weeks)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+
+            <tbody>
+                @foreach (var booking in Model)
+                {
+                    bool isPending = string.Equals(booking.Status, "Pending", StringComparison.OrdinalIgnoreCase);
+
+                    bool isApproved = string.Equals(booking.Status, "Approved", StringComparison.OrdinalIgnoreCase);
+
+                    <tr>
+                        <td>@booking.BookingId</td>
+                        <td>@booking.EquipmentName</td>
+                        <td>@booking.StartDate.ToString("yyyy-MM-dd")</td>
+                        <td>@booking.EndDate.ToString("yyyy-MM-dd")</td>
+                        <td>@booking.Duration</td>
+
+                        <td>
+                            @if (isApproved)
+                            {
+                                <span class="badge bg-success">
+                                    @booking.Status
+                                </span>
+                            }
+                            else if (isPending)
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    @booking.Status
+                                </span>
+                            }
+                            else if (string.Equals(booking.Status, "Rejected", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <span class="badge bg-danger">
+                                    @booking.Status
+                                </span>
+                            }
+                            else if (string.Equals(booking.Status, "Returned", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <span class="badge bg-info text-dark">
+                                    @booking.Status
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    @booking.Status
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                @if (isPending)
+                                {
+                                    <a asp-controller="Equipment"
+                                       asp-action="EditBooking"
+                                       asp-route-id="@booking.BookingId"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Edit
+                                    </a>
+                                }
+
+                                @if (isPending || isApproved)
+                                {
+                                    <form asp-controller="Equipment"
+                                          asp-action="CancelBooking"
+                                          asp-route-id="@booking.BookingId"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                }
+
+                                @if (!isPending && !isApproved)
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
+
+<a asp-controller="Equipment"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Browse Equipment
+</a>
