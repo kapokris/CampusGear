@@ -28,5 +28,19 @@ namespace CampusGear.Api.Controller
 
             return user;
         }
+
+        // POST api/users   body: { "firstName", "lastName", "email", "studentNumber" }
+        // Called by the website when a new student registers.
+        [HttpPost]
+        public async Task<ActionResult<UserDto>> CreateUser(CreateUserRequest request)
+        {
+            var result = await _users.CreateUserAsync(request);
+            if (!result.Succeeded)
+                return result.Status == ServiceStatus.Conflict
+                    ? Conflict(result.Error)
+                    : BadRequest(result.Error);
+
+            return CreatedAtAction(nameof(GetUserByEmail), new { email = result.Value!.Email }, result.Value);
+        }
     }
 }
