@@ -7,6 +7,7 @@ namespace CampusGear.Api.Services
     public class BookingService : IBookingService
     {
         public const int MaxActiveBookings = 3;
+        public const decimal LateFeePerDay = 5m;
 
         private readonly AppDbContext _db;
 
@@ -27,12 +28,24 @@ namespace CampusGear.Api.Services
             if (equipment == null)
                 return ServiceResult<BookingDto>.NotFound("Equipment not found.");
 
+            // Rule: items with open maintenance (no CompletedAt yet) can't be booked.
+            if (await IsUnderMaintenanceAsync(equipment.EquipmentId))
+                return ServiceResult<BookingDto>.BadRequest(
+                    $"{equipment.EquipmentName} is under maintenance and can't be booked right now.");
+
             if (!equipment.IsAvailable)
                 return ServiceResult<BookingDto>.BadRequest("This item is not available for booking.");
 
             bool userExists = await _db.Users.AnyAsync(u => u.UserId == request.UserId);
             if (!userExists)
                 return ServiceResult<BookingDto>.NotFound("User not found.");
+
+            // Rule: no new bookings while the student owes late fees.
+            decimal owed = await GetAmountOwedAsync(request.UserId);
+            if (owed > 0)
+                return ServiceResult<BookingDto>.BadRequest(
+                    $"You have ${owed:0.00} in unpaid late fees. " +
+                    "Return any overdue items and pay your fees before booking again.");
 
             // Rule: a student can have at most 3 active (Pending or Approved) bookings at once.
             int activeCount = await _db.Bookings.CountAsync(b =>
@@ -75,13 +88,21 @@ namespace CampusGear.Api.Services
                 query = query.Where(b => b.Status == status);
 
             var bookings = await query.OrderBy(b => b.StartDate).ToListAsync();
-            return bookings.Select(b => ToDto(b, b.Equipment?.EquipmentName)).ToList();
+            var fees = await GetFeesByBookingAsync(bookings.Select(b => b.BookingId).ToList());
+
+            return bookings
+                .Select(b => ToDto(b, b.Equipment?.EquipmentName, fees.GetValueOrDefault(b.BookingId)))
+                .ToList();
         }
 
         public async Task<BookingDto?> GetBookingAsync(int id)
         {
             var booking = await _db.Bookings.Include(b => b.Equipment).FirstOrDefaultAsync(b => b.BookingId == id);
-            return booking == null ? null : ToDto(booking, booking.Equipment?.EquipmentName);
+            if (booking == null)
+                return null;
+
+            var fee = await _db.LateFees.FirstOrDefaultAsync(f => f.BookingId == id);
+            return ToDto(booking, booking.Equipment?.EquipmentName, fee);
         }
 
         public async Task<ServiceResult<BookingDto>> ApproveBookingAsync(int id)
@@ -131,6 +152,10 @@ namespace CampusGear.Api.Services
             if (startDate < DateTime.Today)
                 return ServiceResult<BookingDto>.BadRequest("Start date cannot be in the past.");
 
+            if (await IsUnderMaintenanceAsync(booking.EquipmentId))
+                return ServiceResult<BookingDto>.BadRequest(
+                    $"{booking.Equipment?.EquipmentName ?? "This item"} is under maintenance and can't be booked right now.");
+
             // Same double-booking rule as create, but the booking can't clash with itself.
             if (await IsAlreadyBookedAsync(booking.EquipmentId, startDate, endDate, ignoreBookingId: booking.BookingId))
                 return ServiceResult<BookingDto>.Conflict("This item is already booked for that time.");
@@ -144,7 +169,7 @@ namespace CampusGear.Api.Services
         }
 
         // Staff marks an approved booking as returned when the item comes back.
-        // (Late fees will be worked out here once Ravneet's LateFee table exists.)
+        // If it's late, a LateFee row is added: $5 for every day past EndDate.
         public async Task<ServiceResult<BookingDto>> MarkReturnedAsync(int id)
         {
             var booking = await _db.Bookings.Include(b => b.Equipment).FirstOrDefaultAsync(b => b.BookingId == id);
@@ -155,9 +180,61 @@ namespace CampusGear.Api.Services
                 return ServiceResult<BookingDto>.BadRequest("Only approved bookings can be marked as returned.");
 
             booking.Status = "Returned";
+
+            LateFee? fee = null;
+            int daysLate = DaysLate(booking.EndDate, DateTime.Today);
+            if (daysLate > 0)
+            {
+                fee = new LateFee
+                {
+                    BookingId = booking.BookingId,
+                    Amount = daysLate * LateFeePerDay,
+                    AssessedAt = DateTime.Now,
+                    IsPaid = false
+                };
+                _db.LateFees.Add(fee);
+            }
+
             await _db.SaveChangesAsync();
 
-            return ServiceResult<BookingDto>.Ok(ToDto(booking, booking.Equipment?.EquipmentName));
+            return ServiceResult<BookingDto>.Ok(ToDto(booking, booking.Equipment?.EquipmentName, fee));
+        }
+
+        // Total the student owes right now:
+        // unpaid LateFee rows, plus items still out past their EndDate ($5/day so far).
+        private async Task<decimal> GetAmountOwedAsync(int userId)
+        {
+            decimal unpaidFees = await _db.LateFees
+                .Where(f => !f.IsPaid && f.Booking!.UserId == userId)
+                .SumAsync(f => (decimal?)f.Amount) ?? 0m;
+
+            DateTime today = DateTime.Today;
+            var overdueEndDates = await _db.Bookings
+                .Where(b => b.UserId == userId && b.Status == "Approved" && b.EndDate < today)
+                .Select(b => b.EndDate)
+                .ToListAsync();
+
+            decimal stillOut = overdueEndDates.Sum(end => DaysLate(end, today) * LateFeePerDay);
+
+            return unpaidFees + stillOut;
+        }
+
+        // An item is under maintenance while it has a record that hasn't been completed.
+        private Task<bool> IsUnderMaintenanceAsync(int equipmentId)
+        {
+            return _db.MaintenanceRecords.AnyAsync(m => m.EquipmentId == equipmentId && m.CompletedAt == null);
+        }
+
+        private static int DaysLate(DateTime endDate, DateTime day)
+        {
+            return Math.Max(0, (day.Date - endDate.Date).Days);
+        }
+
+        // Loads the LateFee row (if any) for each booking, so lists can show fees.
+        private async Task<Dictionary<int, LateFee>> GetFeesByBookingAsync(List<int> bookingIds)
+        {
+            var fees = await _db.LateFees.Where(f => bookingIds.Contains(f.BookingId)).ToListAsync();
+            return fees.GroupBy(f => f.BookingId).ToDictionary(g => g.Key, g => g.First());
         }
 
         // Two bookings overlap when each one starts before the other ends.
@@ -172,16 +249,42 @@ namespace CampusGear.Api.Services
                 b.EndDate > startDate);
         }
 
-        private static BookingDto ToDto(Booking b, string? equipmentName) => new BookingDto
+        // fee = the booking's LateFee row, if it has one.
+        // If there's no row yet but the item is still out and overdue, show what it's built up to so far.
+        private static BookingDto ToDto(Booking b, string? equipmentName, LateFee? fee = null)
         {
-            BookingId = b.BookingId,
-            EquipmentId = b.EquipmentId,
-            EquipmentName = equipmentName ?? string.Empty,
-            UserId = b.UserId,
-            StartDate = b.StartDate,
-            EndDate = b.EndDate,
-            Duration = b.Duration,
-            Status = b.Status
-        };
+            decimal lateFee;
+            bool feePaid;
+
+            if (fee != null)
+            {
+                lateFee = fee.Amount;
+                feePaid = fee.IsPaid;
+            }
+            else if (b.Status == "Approved")
+            {
+                lateFee = DaysLate(b.EndDate, DateTime.Today) * LateFeePerDay;
+                feePaid = lateFee == 0;
+            }
+            else
+            {
+                lateFee = 0;
+                feePaid = true;
+            }
+
+            return new BookingDto
+            {
+                BookingId = b.BookingId,
+                EquipmentId = b.EquipmentId,
+                EquipmentName = equipmentName ?? string.Empty,
+                UserId = b.UserId,
+                StartDate = b.StartDate,
+                EndDate = b.EndDate,
+                Duration = b.Duration,
+                Status = b.Status,
+                LateFee = lateFee,
+                FeePaid = feePaid
+            };
+        }
     }
 }

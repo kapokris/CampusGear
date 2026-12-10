@@ -10,5 +10,12 @@
         public DateTime EndDate { get; set; }
         public int Duration { get; set; }
         public string Status { get; set; } = string.Empty;
+
+        // Late fee on this booking ($5/day past EndDate). 0 when it wasn't late.
+        // For an item still out and overdue, this is what it has built up to so far.
+        public decimal LateFee { get; set; }
+
+        // True when nothing is owed on this booking.
+        public bool FeePaid { get; set; }
     }
 }
