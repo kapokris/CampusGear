@@ -1113,3 +1113,210 @@ body {
         transition: none;
     }
 }
+
+
+
+/* =========================================================
+   CampusGear - Booking and Edit Booking Forms
+   ========================================================= */
+
+.cg-booking-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cg-booking-form-card {
+    padding: 2rem;
+}
+
+.cg-form-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cg-navy);
+    margin-bottom: 0.4rem;
+}
+
+.cg-form-card-description {
+    color: var(--cg-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.cg-selected-equipment {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+    background: var(--cg-background);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-md);
+}
+
+.cg-selected-equipment-content {
+    min-width: 0;
+}
+
+.cg-selected-equipment-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--cg-teal);
+    margin-bottom: 0.3rem;
+}
+
+.cg-selected-equipment-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cg-navy);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.cg-booking-reference {
+    color: var(--cg-muted);
+    font-size: 0.85rem;
+    margin: 0.35rem 0 0;
+}
+
+.cg-form-field {
+    margin-bottom: 1.5rem;
+}
+
+.cg-field-help {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--cg-muted);
+    margin-top: 0.5rem;
+}
+
+.cg-form-field .field-validation-error {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.cg-form-field .input-validation-error {
+    border-color: var(--cg-danger);
+}
+
+.cg-booking-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--cg-border);
+}
+
+    .cg-booking-form-actions .cg-btn-primary {
+        flex: 1;
+    }
+
+.cg-booking-summary {
+    padding: 1.5rem;
+}
+
+.cg-booking-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--cg-border);
+}
+
+    .cg-booking-summary-header .cg-form-card-title {
+        margin: 0;
+    }
+
+.cg-booking-summary-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--cg-border);
+}
+
+.cg-booking-summary-label {
+    font-size: 0.85rem;
+    color: var(--cg-muted);
+}
+
+.cg-booking-summary-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cg-navy);
+    overflow-wrap: anywhere;
+}
+
+.cg-booking-return-date {
+    background: var(--cg-teal-light);
+    border: 1px solid var(--cg-border);
+    border-radius: var(--cg-radius-md);
+    padding: 1rem;
+    margin-top: 1.25rem;
+}
+
+    .cg-booking-return-date .cg-booking-summary-label {
+        display: block;
+        color: var(--cg-teal-dark);
+        margin-bottom: 0.35rem;
+    }
+
+    .cg-booking-return-date .cg-booking-summary-value {
+        font-size: 1.1rem;
+        color: var(--cg-teal-dark);
+    }
+
+.cg-booking-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+    color: var(--cg-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+    .cg-booking-note .cg-icon {
+        flex-shrink: 0;
+        color: var(--cg-teal);
+        margin-top: 0.15rem;
+    }
+
+    .cg-booking-note p {
+        margin: 0;
+    }
+
+@media (max-width: 991.98px) {
+    .cg-booking-form-layout {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 700px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cg-booking-form-card,
+    .cg-booking-summary {
+        padding: 1.25rem;
+    }
+
+    .cg-booking-form-actions {
+        flex-direction: column;
+    }
+
+        .cg-booking-form-actions .cg-btn {
+            width: 100%;
+        }
+
+    .cg-selected-equipment {
+        padding: 1rem;
+    }
+}
