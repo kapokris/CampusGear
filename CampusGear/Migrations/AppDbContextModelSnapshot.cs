@@ -17,7 +17,7 @@ namespace CampusGear.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -29,6 +29,9 @@ namespace CampusGear.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookingId"));
+
+                    b.Property<DateTime>("BookingDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("Duration")
                         .HasColumnType("int");
@@ -68,6 +71,13 @@ namespace CampusGear.Migrations
                     b.HasKey("CategoryId");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            CategoryId = 101,
+                            CategoryName = "Electronics"
+                        });
                 });
 
             modelBuilder.Entity("CampusGear.models.Equipment", b =>
@@ -107,6 +117,28 @@ namespace CampusGear.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Equipments");
+
+                    b.HasData(
+                        new
+                        {
+                            EquipmentId = 101,
+                            CategoryId = 101,
+                            Condition = "Good",
+                            Description = "Dell Laptop",
+                            EquipmentName = "Laptop",
+                            IsAvailable = true,
+                            Location = "Room 101"
+                        },
+                        new
+                        {
+                            EquipmentId = 102,
+                            CategoryId = 101,
+                            Condition = "Good",
+                            Description = "Canon Camera",
+                            EquipmentName = "Camera",
+                            IsAvailable = true,
+                            Location = "Room 102"
+                        });
                 });
 
             modelBuilder.Entity("CampusGear.models.LateFee", b =>
@@ -118,7 +150,7 @@ namespace CampusGear.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LateFeeId"));
 
                     b.Property<decimal>("Amount")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<DateTime>("AssessedAt")
                         .HasColumnType("datetime2");
@@ -195,6 +227,24 @@ namespace CampusGear.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = 201,
+                            Email = "smith@example.com",
+                            FirstName = "James",
+                            LastName = "Smith",
+                            StudentNumber = "991155556"
+                        },
+                        new
+                        {
+                            UserId = 202,
+                            Email = "eve@example.com",
+                            FirstName = "Eve",
+                            LastName = "Smith",
+                            StudentNumber = "991177772"
+                        });
                 });
 
             modelBuilder.Entity("CampusGear.models.Booking", b =>
