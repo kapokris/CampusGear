@@ -1,4 +1,5 @@
 using CampusGear.Web.Data;
+using CampusGear.Web.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,6 +23,12 @@ builder.Services.AddHttpClient("CampusGearApi", client =>
         builder.Configuration["ApiSettings:BaseUrl"]!);
 });
 
+builder.Services.AddHttpClient<IStaffBookingService, StaffBookingService>(client =>
+{
+    client.BaseAddress = new Uri(
+        builder.Configuration["ApiSettings:BaseUrl"]!);
+});
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -35,7 +42,6 @@ using (var scope = app.Services.CreateScope())
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
