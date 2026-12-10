@@ -1,8 +1,486 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
+
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isStudent = User.IsInRole("Student");
+    var isStaff = User.IsInRole("Staff") || User.IsInRole("Admin");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="cg-home">
+
+    <!-- Hero section -->
+    <section class="cg-home-hero">
+
+        <div class="cg-home-hero-content">
+
+            <span class="cg-home-eyebrow">
+                Your campus. Your equipment.
+            </span>
+
+            <h1 class="cg-home-hero-title">
+                The right equipment for your next big idea.
+            </h1>
+
+            <p class="cg-home-hero-description">
+                Discover and reserve campus equipment for your studies,
+                assignments and creative projects. Find the tools you
+                need, choose your dates and manage your bookings
+                in one place.
+            </p>
+
+            <div class="cg-home-hero-actions">
+
+                <a asp-controller="Equipment"
+                   asp-action="Index"
+                   class="cg-btn cg-btn-gold">
+
+                    Browse Equipment
+
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M5 12h14m-7-7 7 7-7 7" />
+                    </svg>
+
+                </a>
+
+                @if (isStudent)
+                {
+                    <a asp-controller="Equipment"
+                       asp-action="MyBookings"
+                       class="cg-btn cg-btn-hero-outline">
+
+                        <svg class="cg-icon"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                            <path d="M16 3v4M8 3v4M3 10h18" />
+                        </svg>
+
+                        My Bookings
+
+                    </a>
+                }
+                else if (isStaff)
+                {
+                    <a asp-controller="Staff"
+                       asp-action="Index"
+                       class="cg-btn cg-btn-hero-outline">
+                        Staff Dashboard
+                    </a>
+                }
+                else if (!isAuthenticated)
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login"
+                       class="cg-btn cg-btn-hero-outline">
+                        Sign In
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="cg-home-illustration"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 420 360"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Background decoration -->
+                <circle cx="210" cy="180" r="165"
+                        fill="#ffffff"
+                        opacity="0.045" />
+
+                <circle cx="210" cy="180" r="135"
+                        fill="none"
+                        stroke="#94a3b8"
+                        stroke-width="1.5"
+                        stroke-dasharray="5 9"
+                        opacity="0.4" />
+
+                <circle cx="210" cy="180" r="105"
+                        fill="#087f83"
+                        opacity="0.15" />
+
+                <!-- Laptop -->
+                <rect x="58" y="70"
+                      width="240" height="158"
+                      rx="12"
+                      fill="#dce8ef" />
+
+                <rect x="69" y="81"
+                      width="218" height="136"
+                      rx="5"
+                      fill="#102c46" />
+
+                <rect x="80" y="92"
+                      width="196" height="114"
+                      rx="4"
+                      fill="#087f83" />
+
+                <!-- Laptop screen graphics -->
+                <rect x="94" y="106"
+                      width="168" height="13"
+                      rx="3"
+                      fill="#ffffff"
+                      opacity="0.25" />
+
+                <rect x="94" y="132"
+                      width="76" height="60"
+                      rx="5"
+                      fill="#ffffff"
+                      opacity="0.85" />
+
+                <rect x="181" y="132"
+                      width="81" height="8"
+                      rx="3"
+                      fill="#ffffff"
+                      opacity="0.65" />
+
+                <rect x="181" y="150"
+                      width="65" height="8"
+                      rx="3"
+                      fill="#ffffff"
+                      opacity="0.4" />
+
+                <rect x="181" y="168"
+                      width="73" height="8"
+                      rx="3"
+                      fill="#ffffff"
+                      opacity="0.4" />
+
+                <path d="M113 163l12 12 25-28"
+                      fill="none"
+                      stroke="#087f83"
+                      stroke-width="6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+
+                <!-- Laptop base -->
+                <path d="M39 228H317L295 246H61Z"
+                      fill="#a8c1d1" />
+
+                <rect x="151" y="228"
+                      width="55" height="6"
+                      rx="3"
+                      fill="#64748b" />
+
+                <!-- Camera -->
+                <rect x="244" y="208"
+                      width="52" height="22"
+                      rx="5"
+                      fill="#ffc247" />
+
+                <rect x="226" y="224"
+                      width="146" height="95"
+                      rx="13"
+                      fill="#ffc247" />
+
+                <rect x="237" y="237"
+                      width="124" height="68"
+                      rx="8"
+                      fill="#e7a92f" />
+
+                <circle cx="298" cy="272" r="35"
+                        fill="#102c46" />
+
+                <circle cx="298" cy="272" r="26"
+                        fill="#527487" />
+
+                <circle cx="298" cy="272" r="18"
+                        fill="#0b2035" />
+
+                <circle cx="290" cy="264" r="6"
+                        fill="#ffffff"
+                        opacity="0.55" />
+
+                <circle cx="348" cy="240" r="5"
+                        fill="#102c46" />
+
+                <!-- Calendar -->
+                <rect x="25" y="245"
+                      width="92" height="82"
+                      rx="10"
+                      fill="#ffffff" />
+
+                <path d="M35 245H107Q117 245 117 255V266H25V255Q25 245 35 245Z"
+                      fill="#087f83" />
+
+                <path d="M46 238v15M96 238v15"
+                      stroke="#dce8ef"
+                      stroke-width="6"
+                      stroke-linecap="round" />
+
+                <path d="M49 292l15 15 29-30"
+                      fill="none"
+                      stroke="#087f83"
+                      stroke-width="6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+
+                <!-- Decorative accents -->
+                <path d="M340 65v24M328 77h24"
+                      stroke="#ffc247"
+                      stroke-width="3"
+                      stroke-linecap="round" />
+
+                <path d="M37 128v18M28 137h18"
+                      stroke="#ffc247"
+                      stroke-width="2.5"
+                      stroke-linecap="round" />
+
+                <circle cx="365" cy="165" r="5"
+                        fill="#ffc247" />
+
+                <circle cx="151" cy="310" r="4"
+                        fill="#94a3b8" />
+
+            </svg>
+
+        </div>
+
+    </section>
+
+    <!-- Equipment categories -->
+    <section class="cg-home-section"
+             aria-labelledby="equipmentCategoriesTitle">
+
+        <div class="cg-home-section-header">
+
+            <h2 id="equipmentCategoriesTitle"
+                class="cg-home-section-title">
+                Explore equipment
+            </h2>
+
+            <p class="cg-home-section-description">
+                Find the tools you need to bring your ideas to life.
+            </p>
+
+        </div>
+
+        <div class="cg-home-category-grid">
+
+            <!-- Laptops -->
+            <a asp-controller="Equipment"
+               asp-action="Index"
+               asp-route-categoryId="1"
+               class="cg-card cg-home-category-card">
+
+                <div class="cg-icon-box">
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="4" y="3" width="16" height="13" rx="2" />
+                        <path d="m4 16-2 4h20l-2-4M9 20h6" />
+                    </svg>
+                </div>
+
+                <h3 class="cg-home-category-title">
+                    Laptops
+                </h3>
+
+                <p class="cg-home-category-description">
+                    Access computers for coursework, programming,
+                    research and everyday productivity.
+                </p>
+
+                <span class="cg-home-category-link">
+                    Browse laptops
+
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M5 12h14m-7-7 7 7-7 7" />
+                    </svg>
+                </span>
+
+            </a>
+
+            <!-- Cameras -->
+            <a asp-controller="Equipment"
+               asp-action="Index"
+               asp-route-categoryId="2"
+               class="cg-card cg-home-category-card">
+
+                <div class="cg-icon-box">
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M14 4H10L8 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4Z" />
+                        <circle cx="12" cy="14" r="4" />
+                    </svg>
+                </div>
+
+                <h3 class="cg-home-category-title">
+                    Cameras
+                </h3>
+
+                <p class="cg-home-category-description">
+                    Capture photos, produce videos and bring
+                    your creative projects into focus.
+                </p>
+
+                <span class="cg-home-category-link">
+                    Browse cameras
+
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M5 12h14m-7-7 7 7-7 7" />
+                    </svg>
+                </span>
+
+            </a>
+
+            <!-- Projectors -->
+            <a asp-controller="Equipment"
+               asp-action="Index"
+               asp-route-categoryId="3"
+               class="cg-card cg-home-category-card">
+
+                <div class="cg-icon-box">
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <rect x="2" y="7" width="20" height="12" rx="3" />
+                        <circle cx="16" cy="13" r="3" />
+                        <path d="M6 11h3M6 15h3M5 19v2M19 19v2" />
+                    </svg>
+                </div>
+
+                <h3 class="cg-home-category-title">
+                    Projectors
+                </h3>
+
+                <p class="cg-home-category-description">
+                    Prepare presentations, collaborate with
+                    classmates and share your ideas.
+                </p>
+
+                <span class="cg-home-category-link">
+                    Browse projectors
+
+                    <svg class="cg-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M5 12h14m-7-7 7 7-7 7" />
+                    </svg>
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Booking process -->
+    <section class="cg-home-section cg-card cg-home-steps"
+             aria-labelledby="howItWorksTitle">
+
+        <div class="cg-home-section-header">
+
+            <h2 id="howItWorksTitle"
+                class="cg-home-section-title">
+                How it works
+            </h2>
+
+            <p class="cg-home-section-description">
+                Request campus equipment in three simple steps.
+            </p>
+
+        </div>
+
+        <div class="cg-home-steps-grid">
+
+            <div class="cg-home-step">
+
+                <div class="cg-home-step-number">1</div>
+
+                <h3 class="cg-home-step-title">
+                    Find equipment
+                </h3>
+
+                <p class="cg-home-step-description">
+                    Browse the catalogue, explore categories
+                    and check equipment availability.
+                </p>
+
+            </div>
+
+            <div class="cg-home-step">
+
+                <div class="cg-home-step-number">2</div>
+
+                <h3 class="cg-home-step-title">
+                    Request a booking
+                </h3>
+
+                <p class="cg-home-step-description">
+                    Sign in with your student account,
+                    select your dates and submit a request.
+                </p>
+
+            </div>
+
+            <div class="cg-home-step">
+
+                <div class="cg-home-step-number">3</div>
+
+                <h3 class="cg-home-step-title">
+                    Track your request
+                </h3>
+
+                <p class="cg-home-step-description">
+                    Visit My Bookings to review your booking
+                    status and manage eligible requests.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
 </div>

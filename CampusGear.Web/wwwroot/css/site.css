@@ -1320,3 +1320,269 @@ body {
         padding: 1rem;
     }
 }
+
+
+
+/* =========================================================
+   CampusGear - Home Page
+   ========================================================= */
+
+.cg-home {
+    padding: 1.5rem 0 3rem;
+}
+
+.cg-home-hero {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    background: linear-gradient( 120deg, var(--cg-navy-dark), var(--cg-navy), #174b5b );
+    border-radius: var(--cg-radius-lg);
+    color: #fff;
+}
+
+.cg-home-eyebrow {
+    display: inline-block;
+    color: var(--cg-gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 1.25rem;
+}
+
+.cg-home-hero-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+.cg-home-hero-description {
+    max-width: 560px;
+    color: #cbd5e1;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.cg-home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+    .cg-home-hero-actions .cg-btn {
+        min-height: 48px;
+        padding: 0.8rem 1.25rem;
+    }
+
+.cg-btn-gold {
+    background: var(--cg-gold);
+    border: 1px solid var(--cg-gold);
+    color: var(--cg-navy-dark);
+}
+
+    .cg-btn-gold:hover {
+        background: #ffd16e;
+        border-color: #ffd16e;
+        color: var(--cg-navy-dark);
+    }
+
+.cg-btn-hero-outline {
+    background: transparent;
+    border: 1px solid #94a3b8;
+    color: #fff;
+}
+
+    .cg-btn-hero-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #fff;
+        color: #fff;
+    }
+
+.cg-home-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .cg-home-illustration svg {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+    }
+
+.cg-home-section {
+    margin-top: 3rem;
+}
+
+.cg-home-section-header {
+    margin-bottom: 1.5rem;
+}
+
+.cg-home-section-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 750;
+    color: var(--cg-navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.cg-home-section-description {
+    color: var(--cg-muted);
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.cg-home-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.cg-home-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    color: var(--cg-text);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+    .cg-home-category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--cg-shadow-md);
+        border-color: var(--cg-teal);
+        color: var(--cg-text);
+    }
+
+    .cg-home-category-card:focus-visible {
+        outline: 3px solid var(--cg-teal);
+        outline-offset: 3px;
+    }
+
+.cg-home-category-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cg-navy);
+    margin: 0.25rem 0 0;
+}
+
+.cg-home-category-description {
+    color: var(--cg-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.cg-home-category-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cg-teal);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: auto;
+}
+
+.cg-home-steps {
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+    .cg-home-steps .cg-home-section-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+.cg-home-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.cg-home-step {
+    text-align: center;
+}
+
+.cg-home-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--cg-teal-light);
+    color: var(--cg-teal-dark);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.cg-home-step-title {
+    color: var(--cg-navy);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.cg-home-step-description {
+    color: var(--cg-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+    .cg-home-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cg-home-illustration svg {
+        max-width: 300px;
+    }
+
+    .cg-home-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cg-home-hero {
+        padding: 1.75rem;
+    }
+
+    .cg-home-hero-actions {
+        flex-direction: column;
+    }
+
+        .cg-home-hero-actions .cg-btn {
+            width: 100%;
+        }
+
+    .cg-home-category-grid,
+    .cg-home-steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cg-home-section {
+        margin-top: 2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-home-category-card {
+        transition: none;
+    }
+
+        .cg-home-category-card:hover {
+            transform: none;
+        }
+}
