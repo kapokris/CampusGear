@@ -373,6 +373,202 @@ namespace CampusGear.Web.Controllers
             return RedirectToAction(nameof(MyBookings));
         }
 
+        // GET (/Equipment/EditBooking/id)
+        [Authorize(Roles = "Student")]
+        [HttpGet]
+        public async Task<IActionResult> EditBooking(int id)
+        {
+            if (id <= 0)
+            {
+                return BadRequest();
+            }
+
+            try
+            {
+                var student = await GetCurrentStudentAsync();
+
+                if (student == null)
+                {
+                    TempData["ErrorMessage"] =
+                        "Your login account is not linked to a student record. Please contact an administrator.";
+
+                    return RedirectToAction(nameof(MyBookings));
+                }
+
+                // Retrieve the existing booking.
+                using var response = await _client.GetAsync($"api/Bookings/{id}");
+
+                if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
+                {
+                    return NotFound();
+                }
+
+                response.EnsureSuccessStatusCode();
+
+                var booking = await response.Content.ReadFromJsonAsync<BookingDto>();
+
+                if (booking == null)
+                {
+                    return NotFound();
+                }
+
+                // Verify that the booking belongs to the current student.
+                if (booking.UserId != student.UserId)
+                {
+                    return Forbid();
+                }
+
+                // Only pending bookings can be edited.
+                if (!string.Equals(booking.Status, "Pending", StringComparison.OrdinalIgnoreCase))
+                {
+                    TempData["ErrorMessage"] =
+                        "Only pending bookings can be edited.";
+
+                    return RedirectToAction(nameof(MyBookings));
+                }
+
+                // Populate the form with the existing booking details.
+                var model = new EditBookingViewModel
+                {
+                    BookingId = booking.BookingId,
+                    EquipmentName = booking.EquipmentName,
+                    StartDate = booking.StartDate.Date,
+                    Duration = booking.Duration
+                };
+
+                return View(model);
+            }
+            catch (HttpRequestException)
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to load the selected booking. Please try again later.";
+            }
+            catch (TaskCanceledException)
+            {
+                TempData["ErrorMessage"] =
+                    "The booking request timed out. Please try again.";
+            }
+            catch (JsonException)
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to process your booking information.";
+            }
+
+            return RedirectToAction(nameof(MyBookings));
+        }
+
+        // POST (/Equipment/EditBooking)
+        [Authorize(Roles = "Student")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditBooking(EditBookingViewModel model)
+        {
+            if (model.BookingId <= 0)
+            {
+                return BadRequest();
+            }
+
+            try
+            {
+                var student = await GetCurrentStudentAsync();
+
+                if (student == null)
+                {
+                    TempData["ErrorMessage"] =
+                        "Your login account is not linked to a student record. Please contact an administrator.";
+
+                    return RedirectToAction(nameof(MyBookings));
+                }
+
+                // Retrieve the booking to verify ownership and status.
+                using var bookingResponse = await _client.GetAsync($"api/Bookings/{model.BookingId}");
+
+                if (bookingResponse.StatusCode == System.Net.HttpStatusCode.NotFound)
+                {
+                    return NotFound();
+                }
+
+                bookingResponse.EnsureSuccessStatusCode();
+
+                var booking = await bookingResponse.Content.ReadFromJsonAsync<BookingDto>();
+
+                if (booking == null)
+                {
+                    return NotFound();
+                }
+
+                // Prevent students from editing another student's booking.
+                if (booking.UserId != student.UserId)
+                {
+                    return Forbid();
+                }
+
+                // Only pending bookings can be edited.
+                if (!string.Equals(booking.Status, "Pending", StringComparison.OrdinalIgnoreCase))
+                {
+                    TempData["ErrorMessage"] =
+                        "Only pending bookings can be edited.";
+
+                    return RedirectToAction(nameof(MyBookings));
+                }
+
+                // Restore the equipment name using the API response.
+                model.EquipmentName = booking.EquipmentName;
+
+                // Validate the selected start date.
+                if (model.StartDate.HasValue && model.StartDate.Value.Date < DateTime.Today)
+                {
+                    ModelState.AddModelError(nameof(model.StartDate), "Start date cannot be in the past.");
+                }
+
+                if (!ModelState.IsValid || !model.StartDate.HasValue || !model.Duration.HasValue)
+                {
+                    return View(model);
+                }
+
+                // Construct the API update request.
+                var updateRequest = new UpdateBookingRequestDto
+                {
+                    StartDate = model.StartDate.Value.Date,
+                    Duration = model.Duration.Value
+                };
+
+                // Submit the updated booking details.
+                using var response = await _client.PutAsJsonAsync($"api/Bookings/{model.BookingId}", updateRequest);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    TempData["SuccessMessage"] =
+                        "Your booking was updated successfully.";
+
+                    return RedirectToAction(nameof(MyBookings));
+                }
+
+                string errorMessage = await GetApiErrorMessage(response, "Unable to update your booking. Please try again.");
+
+                ModelState.AddModelError("", errorMessage);
+
+                return View(model);
+            }
+            catch (HttpRequestException)
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to connect to the booking service. Please try again later.";
+            }
+            catch (TaskCanceledException)
+            {
+                TempData["ErrorMessage"] =
+                    "The update request timed out. Please check your booking before trying again.";
+            }
+            catch (JsonException)
+            {
+                TempData["ErrorMessage"] =
+                    "Unable to process your booking information.";
+            }
+
+            return RedirectToAction(nameof(MyBookings));
+        }
+
         // Helper to establish the connection between the ASP.NET Core Identity and API
         private async Task<UserDto?> GetCurrentStudentAsync()
         {

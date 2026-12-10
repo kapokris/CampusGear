@@ -1,0 +1,65 @@
+﻿@model CampusGear.Web.ViewModels.EditBookingViewModel
+
+@{
+    ViewData["Title"] = "Edit Booking";
+}
+
+<h2>Edit Booking</h2>
+<hr />
+
+<h4>@Model.EquipmentName</h4>
+
+<p class="text-muted">
+    Booking ID: @Model.BookingId
+</p>
+
+<form asp-controller="Equipment" asp-action="EditBooking" method="post">
+
+    <input type="hidden" asp-for="BookingId" />
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div asp-validation-summary="All"
+             class="alert alert-danger"
+             role="alert">
+        </div>
+    }
+
+    <div class="mb-3">
+        <label asp-for="StartDate" class="form-label"></label>
+
+        <input asp-for="StartDate"
+               type="date"
+               class="form-control"
+               min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+        <span asp-validation-for="StartDate"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Duration" class="form-label"></label>
+
+        <select asp-for="Duration" class="form-select">
+            <option value="">Select Duration</option>
+            <option value="1">1 Week</option>
+            <option value="2">2 Weeks</option>
+            <option value="3">3 Weeks</option>
+            <option value="4">4 Weeks</option>
+        </select>
+
+        <span asp-validation-for="Duration"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Save Changes
+    </button>
+
+    <a asp-controller="Equipment"
+       asp-action="MyBookings"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
