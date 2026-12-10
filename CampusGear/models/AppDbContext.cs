@@ -16,7 +16,10 @@ namespace CampusGear.models
 
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Equipment> Equipments { get; set; }
-        
+        public DbSet<MaintenanceRecord> MaintenanceRecords { get; set; }
+
+        public DbSet<LateFee> LateFees { get; set; }
+
 
     }
 

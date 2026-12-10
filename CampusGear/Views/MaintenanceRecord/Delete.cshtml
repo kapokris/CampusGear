@@ -1,0 +1,38 @@
+@model CampusGear.models.MaintenanceRecord
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete Maintenance Record</h1>
+
+<hr />
+
+<p>Equipment ID: @Model.EquipmentId</p>
+
+<p>Equipment Name: @Model.Equipment.EquipmentName</p>
+
+<p>Description: @Model.Description</p>
+
+<p>Start Date: @Model.StartedAt</p>
+
+<p>Completion Date: @Model.CompletedAt</p>
+
+@if (Model.CompletedAt == null)
+{
+    <p class="text-danger">
+        Complete maintenance before deleting this record.
+    </p>
+}
+else
+{
+    <h3>Are you sure you want to delete this?</h3>
+
+    <form asp-action="Delete" asp-route-id="@Model.MaintenanceRecordId" method="post">
+
+        <input type="submit" value="Delete" class="btn btn-danger" />
+
+    </form>
+}
+
+<a asp-action="Index">Back to List</a>
