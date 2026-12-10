@@ -1,0 +1,32 @@
+@model CampusGear.models.MaintenanceRecord
+
+<h1>Maintenance Details</h1>
+
+<hr />
+
+<p><strong>Equipment ID:</strong> @Model.EquipmentId</p>
+
+<p><strong>Equipment Name:</strong> @Model.Equipment.EquipmentName</p>
+
+<p><strong>Description:</strong> @Model.Description</p>
+
+<p><strong>Start Date:</strong> @Model.StartedAt</p>
+
+<p><strong>Completion Date:</strong> @Model.CompletedAt</p>
+
+<p>
+    <strong>Status:</strong>
+
+    @if (Model.CompletedAt == null)
+    {
+        <span>In Progress</span>
+    }
+    else
+    {
+        <span>Completed</span>
+    }
+</p>
+
+<a asp-action="Edit" asp-route-id="@Model.MaintenanceRecordId">Edit</a> |
+
+<a asp-action="Index">Back to List</a>
